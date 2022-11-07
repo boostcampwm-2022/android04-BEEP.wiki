@@ -10,4 +10,5 @@ File - Settings - Editor - Kotlin - Wrapping and Braces
 * Hard wrap at : 120
 
 [ktlint](https://pinterest.github.io/ktlint/)  
+File - Settings - Plugins - ktlint  
 ![ktlinkt](https://user-images.githubusercontent.com/9216335/200279894-d17cd466-b70e-4dba-9f50-1dc22364b7a7.png)
