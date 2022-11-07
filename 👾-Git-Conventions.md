@@ -12,19 +12,19 @@ EOWR-71 blog-databinding // 미정
 
 ### type : 커밋의 성격을 나타낸다.
 
-* feat: 새로운 기능
+* `feat`: 새로운 기능
 
-* fix : 버그 수정
+* `fix` : 버그 수정
 
-* docs: Readme 같은 document 수정
+* `docs`: Readme 같은 document 수정
 
-* style : 코드 포맷팅 등 세미클론 작업 (기존의 코드나 로직은 절대로 변경돼서는 안된다.)
+* `style` : 코드 포맷팅 등 세미클론 작업 (기존의 코드나 로직은 절대로 변경돼서는 안된다.)
 
-* refactor: 코드 리팩토링
+* `refactor` : 코드 리팩토링
 
-* test: 테스트 코드 추가
+* `test` : 테스트 코드 추가
 
-* chore : 프로젝트 환경설정 변경, 빌드 구성 변경 등에 사용
+* `chore` : 프로젝트 환경설정 변경, 빌드 구성 변경 등에 사용
 
 ### subject : 커밋 메시지의 제목을 나타낸다.
 
