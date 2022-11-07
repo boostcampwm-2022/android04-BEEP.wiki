@@ -22,5 +22,5 @@
 
 ## Daily Scrum
 
-[Day01](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum)
+- [Day01](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum)
 
