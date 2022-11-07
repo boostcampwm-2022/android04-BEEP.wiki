@@ -10,7 +10,7 @@
 
 ## ✏️ Conventions
 - [코틀린](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%AD%90%EF%B8%8F-Kotlin--Conventions)
-- [리소스](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%AD%90%EF%B8%8F-Kotlin--Conventions)
+- [리소스](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%8E%A8-Resource-Convention)
 - [Git](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%8E%A8-Resource-Convention)
 
 ## ⚙️ Setting
