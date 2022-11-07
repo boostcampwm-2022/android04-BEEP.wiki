@@ -1,6 +1,6 @@
 ## 👾 BEEP
 
-- 기획 // Notion 링크? 아니면 여기에다가?
+- [기획](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A7%BE%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)
 - figma // TODO
 - ERD // TODO
 - 간트차트? 요구사항 명세서?
