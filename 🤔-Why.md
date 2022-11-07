@@ -1,0 +1,56 @@
+프로젝트나 스크럼을 진행하면서 저희가 왜 이러한 선택을 했는지 기록을 하는 공간입니다.
+
+## Day01
+
+### ❓ Gradle -> KTS 마이그레이션 했는지
+
+[공식문서 - Groovy -> KTS](https://developer.android.com/studio/build/migrate-to-kts)  
+[우아한 형제들 기술블로그 - Gradle Kotlin DSL 이야기](https://techblog.woowahan.com/2625/)
+
+- Kotlin으로 변경을 한다면 더 나은 컴파일 시간 및 IDE에서 제공해주는 기능을 더 잘 사용할 수 있다.
+  - 코드 자동완성
+  - 오류코드 강조
+
+---
+
+### ❓ 멀티 모듈 사용 이유
+
+- 캡슐화
+  - 의존성 분리
+- 팀 협업
+  - 각 모듈이 갖는 책임을 명확하게 가능하다.
+  - 다른 사람이 우리 프로젝트를 봤을때 gradle만 보고서 해당 모듈이 어떤 모듈인지 알 수 있다.
+  - 혹은 클린 아키텍처를 알고 있는 사람이라면 현재 분리된 레이어만 보고도 예상이 가능하다.
+
+---
+
+### ❓ Koin vs Hilt(Dagger2)
+![image](https://user-images.githubusercontent.com/53300830/200334154-cd64c840-a8ef-4ed8-9c61-70b37ae05eaa.png)
+
+- Koin은 런타임에 의존성을 주입한다.
+  - 런타임에 에러가 발생하기에 내가 주입을 하지 않아도 앱은 빌드가 된다.
+- Hilt는 컴파일 타임에 주입에 대한 검증을 마친다.
+  - Android X 라이브러리와 함께 사용할 수 있는 다양한 라이브러리 제공 (ViewModel, WorkManager 등)
+  - 명확한 Scope, 보일러 플레이트 코드 감소(Dagger2 에서 직접 Component를 만들고 설정하던 과정이 간소화됨)
+  - 컴파일 타임에 주입을 하므로 앱 시작시 문제가 있다면 즉시 알 수 있다.
+
+> 결과적으로는 Koin 보다 Hilt를 선택한 이유는 [유저는 더 빠르게 서비스를 이용할 수 있는 것](https://github.com/Sloy/android-dependency-injection-performance)과 개발자는 더 안정적으로 서비스를 제공이 가능해졌다는 부분입니다.
+
+---
+
+### ❓ DI(Hilt) 위치
+> data vs app
+- 우리 조에서 핫한 주제였다.
+- data레이어에 존재해야 할지 app레이어에 존재해야 할지
+
+**왜 data에 존재해야 하는지는 아래와 같다.**
+- 우리가 의존성을 주입하는 것들이 대부분이 data, domain 객체이다.
+- data는 domain을 알고 있으므로 data 레이어에 두는 것이 옳다.
+
+**app에 존재해야 하는 이유는 아래와 같다.**
+
+- app이 모든 레이어를 알고 있다.
+- 그러므로 어떤 의존성이든 app에서 처리가 가능하다.
+- 우리가 현재 구현하게 될 provide는 대부분이 SingleTon(Application)인데 그러면 Application과 같이 있는게 맞지 않나
+
+> 결과적으로 app 레이어에 있어야 하는 이유가 좀 더 타당하다고 팀내에서 결론이 났습니다. 
