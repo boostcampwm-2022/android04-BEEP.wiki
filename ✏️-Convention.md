@@ -1,7 +1,5 @@
 [참고](https://github.com/PRNDcompany/android-style-guide/blob/master/Resource.md)
 
-# Resource
-
 ## Layout
 - `<WHAT>_<WHERE>`
 
