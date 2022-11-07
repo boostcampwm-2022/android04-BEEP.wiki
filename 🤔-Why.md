@@ -71,3 +71,42 @@
 - 지문 인식API가 SDK 23 이후 부터 지원한다.
 
 > 결과적으로 출시가 목표이기 떄문에 23버전 이상으로 결정을 하였습니다.
+
+### ❓ Firebase Database 의 선택
+> Realtime Database Vs Cloud Firestore  
+
+**Realtime Database**
+
+- 데이터를 JSON 트리로 저장
+  - 복잡한 계층적인 데이터는 대규모로 구성하기 어려움
+
+- 제한된 정렬 및 필터링이 있는 심층 쿼리
+  - 정렬이나 필터링이 가능하지만 둘 다는 안된다
+  - 쿼리는 항상 하위 트리를 반환 한다
+  - 쿼리의 성능은 데이터가 증가하면 저하 된다
+
+- 확장시 샤딩이 필요합니다 
+  - 단일 DB 당 200,000 개의 동시 연결 및 1,000 write/s 이며 그 이상으로 확장 시 DB를 분할 해야한다
+
+- 가격
+  - 저장된 크기 15GB 기준 $70
+
+**Cloud Firestore**
+
+- Document모음으로 저장
+  - 복잡한 계층정인 데이터는 Document내의 하위 Collection을 이용하여 구성하기 쉬움
+
+- 복합 정렬 및 필터링이 있는 인덱싱된 쿼리
+  - 단일 쿼리에서 필터를 연결하고 속성에 대한 필터링 및 정렬을 결합할 수 있다.
+  - Collection의 Document만 반환하고 하위 Collection은 반환하지 않습니다.
+  - 쿼리 성능은 기본적으로 Indexing 되기 때문에 데이터 크기가 아닌 결과 크기에 비례한다.
+
+- 스케일링은 자동
+  - 1,000,000개의 동시 연결 및 10,000 write/s 이며 Firebase 에서 한도를 늘릴 계획
+
+- 가격
+  - 저장된 크기 15GiB 기준 $2.52
+
+![image](https://user-images.githubusercontent.com/9216335/200438097-93ea7cfa-e35e-4fb2-8cc5-caca8629fbf3.png)
+
+> 출시 후 DB 의 가격적인 측면, 쿼리의 성능 등을 이유로 Cloud Firestore를 선택 했습니다.
