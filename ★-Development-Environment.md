@@ -14,3 +14,24 @@ File - Settings - Editor - Kotlin - Wrapping and Braces
 [ktlint](https://pinterest.github.io/ktlint/)  
 ![ktlinkt](https://user-images.githubusercontent.com/9216335/200279894-d17cd466-b70e-4dba-9f50-1dc22364b7a7.png)  
 File - Settings - Plugins - ktlint  
+
+## Firebase 디지털 지문 추가
+
+**Keytool 이 없다면**
+
+1. [[jdk 설치](https://www.oracle.com/java/technologies/downloads)](https://www.oracle.com/java/technologies/downloads)
+2. 환경변수 추가
+Win + R → sysdm.cpl ,3
+ex) C:\Program Files\Java\jdk-19\bin
+
+**SHA-1 키확인**
+
+keytool -list -v -alias androiddebugkey -keystore %USERPROFILE%\.android\debug.keystore
+비밀번호는 android
+
+**Firebase 키 등록**
+
+Firebase 프로젝트 - 설정 - 디지털 지문 추가
+`google-services.json` 파일은 app 모듈 밑에 저장
+(ignore 여부 확인!)
+
