@@ -72,6 +72,8 @@
 
 > 결과적으로 출시가 목표이기 떄문에 23버전 이상으로 결정을 하였습니다.
 
+---
+
 ### ❓ Firebase Database 의 선택
 > [Realtime Database Vs Cloud Firestore](https://firebase.google.com/docs/firestore/rtdb-vs-firestore?authuser=0&hl=ko)  
 
@@ -128,3 +130,5 @@
 - 작업한 결과물이 Material3와 어울리지 않다 판단
 
 > Material3를 도입하지 않기로 결정
+
+---
