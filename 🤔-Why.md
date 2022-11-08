@@ -132,3 +132,47 @@
 > Material3를 도입하지 않기로 결정
 
 ---
+
+### ❓ 지도와 장소 검색 api
+네이버 vs 카카오, 어떤 Open Api를 사용해야 할까?
+
+**api가 필요한 요구사항**
+- 사용자 위치 반경 500m 중 소지 기프티콘 사용처를 지도에 표시
+1. 사용자 현재 좌표 기준 반경 500m 내 키워드 검색
+2. 검색 결과에 따라 지도에 정보 표시
+
+**검색**
+[네이버 지역 검색 api](https://developers.naver.com/docs/serviceapi/search/local/local.md#%EC%A7%80%EC%97%AD-%EA%B2%80%EC%83%89-api-%EB%A0%88%ED%8D%BC%EB%9F%B0%EC%8A%A4)
+
+![image](https://user-images.githubusercontent.com/69582122/200510791-d82eb9fe-d979-4d44-82d9-7bd406b3ec92.png)
+
+[카카오 로컬 api](https://developers.kakao.com/docs/latest/ko/local/dev-guide#search-by-keyword)
+
+![image](https://user-images.githubusercontent.com/69582122/200511128-25ebb458-c980-40d4-a19f-094678e19986.png)
+
+> 사용자 현재 좌표 기준 반경 500m 내 키워드 검색이 필요하기 때문에 검색 api는 카카오 로컬 Api로 빠르게 결정되었다.
+
+**지도**
+
+장소 검색 api를 카카오로 확정된 뒤 장단점을 비교해보았다. 
+
+💚 네이버 지도
+장점
+- 예쁘다.
+- 윈도우 환경의 에뮬레이터에서도 구동할 수 있다.
+- 무료로 월 1억건 사용 가능 (일 333만회 사용 가능)
+
+단점
+- 카카오, 네이버 개발자 센터에 둘 다 앱 등록을 해야한다. 
+
+💛 카카오 지도
+장점
+- 카카오 로컬 api를 사용하는 김에 같이 등록해서 사용할 수 있다.
+
+단점
+- 맥이 아닌 환경에서는 에뮬레이터 구동 불가 (테스트 기기로 개발해야함)
+- 무료로 1일 300,000회 사용 가능 
+- 안 예뻐요. 
+
+> 검색 api는 REST API이기 때문에 앱 자체에 큰 영향을 주지는 않을 것 같아 예쁘면서도 사용횟수가 많고, 에뮬에서도 돌아가는 네이버지도를 선택했다.
+
