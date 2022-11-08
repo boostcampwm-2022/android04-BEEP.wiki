@@ -1,7 +1,7 @@
 ## 👾 BEEP
 
 - [기획](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A7%BE%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)
-- figma // TODO
+- [figma](https://www.figma.com/file/osxrfSndIx2Gz02SimWT0F/BEEP?node-id=13%3A2)
 - ERD // TODO
 - 간트차트? 요구사항 명세서?
 
