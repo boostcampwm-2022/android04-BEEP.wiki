@@ -110,3 +110,5 @@
 ![image](https://user-images.githubusercontent.com/9216335/200438097-93ea7cfa-e35e-4fb2-8cc5-caca8629fbf3.png)
 
 > 출시 후 DB 의 가격적인 측면, 쿼리의 성능 등을 이유로 Cloud Firestore를 선택 했습니다.
+
+## Day02
