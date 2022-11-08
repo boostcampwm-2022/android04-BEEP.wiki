@@ -11,3 +11,7 @@
 ## 기프티콘 추가
 
 [이미지 크롭](https://github.com/ArthurHub/Android-Image-Cropper)
+
+## 바코드
+
+[바코드 생성 with Zxing](https://jamie-dev.tistory.com/88)
