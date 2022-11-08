@@ -1,3 +1,5 @@
+> draw.io 같은 사이트에서 팀에서 구현하고 있는 로직을 서로 공유하기 위한 페이지입니다!
+
 [Draw.io](https://app.diagrams.net/#G13I8maOI9akheNtUnzs2vCyAYD1iVVLBA)  
 
 ## 📖 쿠폰 저장 
