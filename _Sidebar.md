@@ -10,6 +10,7 @@
 - [팀 규칙](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A4%9D-Ground-Rule)
 
 ## ✍️ BEEP Tech Blog
+
 - [박명범](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EB%B0%95%EB%AA%85%EB%B2%94)
 - [양수진](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%96%91%EC%88%98%EC%A7%84)
 - [김명석](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EA%B9%80%EB%AA%85%EC%84%9D)
