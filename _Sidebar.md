@@ -9,6 +9,9 @@
 
 - [팀 규칙](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A4%9D-Ground-Rule)
 
+## ✍️ BEEP Tech Blog
+- [링크](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech)
+
 ## ✏️ Conventions
 
 - [코틀린](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%AD%90%EF%B8%8F-Kotlin--Conventions)
