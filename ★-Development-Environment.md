@@ -15,6 +15,10 @@ File - Settings - Editor - Kotlin - Wrapping and Braces
 ![ktlinkt](https://user-images.githubusercontent.com/9216335/200279894-d17cd466-b70e-4dba-9f50-1dc22364b7a7.png)  
 File - Settings - Plugins - ktlint  
 
+### JSON To Kotlin
+![JSON to Kotlin Class](https://user-images.githubusercontent.com/9216335/200764885-471e2e28-20ed-40d3-93cf-cadaa10ec111.png)
+File - Settings - Plugins - JSON to Kotlin Class
+
 ## Firebase 디지털 지문 추가
 
 **Keytool 이 없다면**
@@ -34,4 +38,3 @@ File - Settings - Plugins - ktlint
 - Firebase 프로젝트 - 설정 - 디지털 지문 추가  
 - `google-services.json` 파일은 app 모듈 밑에 저장  
 (ignore 여부 확인!)
-
