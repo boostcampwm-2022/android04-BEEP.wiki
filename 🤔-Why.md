@@ -25,6 +25,7 @@
 ---
 
 ### ❓ Koin vs Hilt(Dagger2)
+
 ![image](https://user-images.githubusercontent.com/53300830/200334154-cd64c840-a8ef-4ed8-9c61-70b37ae05eaa.png)
 
 - Koin은 런타임에 의존성을 주입한다.
@@ -39,6 +40,7 @@
 ---
 
 ### ❓ DI(Hilt) 위치
+
 > data vs app
 - 우리 조에서 핫한 주제였다.
 - data레이어에 존재해야 할지 app레이어에 존재해야 할지
@@ -55,7 +57,8 @@
 
 > 결과적으로 app 레이어에 있어야 하는 이유가 좀 더 타당하다고 팀내에서 결론이 났습니다. 
 
-### ❓ minSDK  
+### ❓ minSDK
+
 ![image](https://user-images.githubusercontent.com/9216335/200434977-11e28101-f0a7-4b6e-97b6-99b11765ad5e.png)  
 > 21 vs 23  
 
@@ -75,6 +78,7 @@
 ---
 
 ### ❓ Firebase Database 의 선택
+
 > [Realtime Database Vs Cloud Firestore](https://firebase.google.com/docs/firestore/rtdb-vs-firestore?authuser=0&hl=ko)  
 
 **Realtime Database**
@@ -134,6 +138,7 @@
 ---
 
 ### ❓ 지도와 장소 검색 api
+
 네이버 vs 카카오, 어떤 Open Api를 사용해야 할까?
 
 **api가 필요한 요구사항**
@@ -179,4 +184,23 @@
 - 안 예뻐요. 
 
 > 검색 api는 REST API이기 때문에 앱 자체에 큰 영향을 주지는 않을 것 같아 예쁘면서도 사용횟수가 많고, 에뮬에서도 돌아가는 네이버지도를 선택했다.
+
+## Day 03
+
+### 이미지를 어떻게 불러와야 할까?
+
+> Firebase 와 기기에 파일로 이미지를 저장하고 있고, Firebase 의 요청 수(비용)를 줄이기 위해 파일에 존재한다면 파일에서 가져오는 방식을 선택하려고 한다
+
+- Firebase 의 **Storage** 에 이미지가 저장되어 있고, **Cloud Firestore**(이하 FirebaseDB) 에 사용자 및 기프티콘 정보가 저장되어 있다
+- Room 에는 FirebaseDB Document 의 `id` 를 가지고 있고, 파일의 위치 정보를 가지고 있다
+
+[이미지 저장 및 요청 로직](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%9A%80-Logic#-%EC%BF%A0%ED%8F%B0-%EC%A0%80%EC%9E%A5)
+
+1. 파일이 존재한다면 파일에서 가져온다
+2. 파일이 존재하지 않는다면 파이어베이스에 요청한 후 룸에 정보를 갱신한 후 파일을 저장하고 다시 불러와야 한다
+
+Data 레이어에서 가져와야 하는데 파일의 유무를 확인하기 위해서는 `context` 가 필요하다. 그럼 어떤 레이어에서 처리해야 할 지 고민이었다.
+
+1. Network 레이어를 만들고, Presentation과 Data 레이어에서 Network 레이어를 알게 한다
+2. 파일의 유무는 Presentation 에서 하고, 존재하지 않는 경우에만 Data 레이어에 요청한다
 
