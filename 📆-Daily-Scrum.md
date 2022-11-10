@@ -60,3 +60,59 @@
 
 - ~알람매니저~
 - **워크매니저**
+
+## ✅ Daily 04
+
+- Android Studio 이슈 연동
+- Projects 사용법 공유
+- Milestone 사용법 공유 
+- Projects, Milestone 사용하기로 결정
+- PR approve 테스트 
+- PR Template 추가
+- 모듈에 따른 Model 이름 컨벤션 정의
+
+**이슈 라벨 추가**
+```
+- feat : 기능 개발
+- refactor : 리팩토링
+- fix : 버그 / 요구사항 변경으로 인한 수정
+- bug : 버그 존재
+- style : 레이아웃, 컨벤션 작업
+- chore : 잡일 ex) gradle dependency
+- test : 테스트코드 작성
+- docs : 문서 작업
+```
+
+**PR Template**
+```
+resolved #number
+
+## 작업 내용
+
+> 어떤 작업을 했는지 적어주세요!
+
+## 체크리스트
+- [ ] Assignees 설정
+- [ ] Labels 설정
+- [ ] Projects 설정
+- [ ] Milestone 설정
+
+## 동작 화면
+
+> 존재하지 않는다면 패스해주세요!
+
+## 버그
+
+> 존재하지 않는다면 패스해주세요!
+```
+Data
+Model (Room) / Data (Retrofit, Firebase)
+
+Domain
+PostFix 가 없음
+
+Presentation 
+UIModel
+sealed class 의 자식은 UIModel 을 안붙임 
+```
+
