@@ -70,6 +70,7 @@
 - PR approve 테스트 
 - PR Template 추가
 - 모듈에 따른 Model 이름 컨벤션 정의
+- Domain 모듈의 Model과 Usecase 정의
 
 **이슈 라벨 추가**
 ```
@@ -117,4 +118,5 @@ Presentation
 UIModel
 sealed class 의 자식은 UIModel 을 안붙임 
 ```
+
 
