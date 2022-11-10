@@ -1,6 +1,6 @@
 ## 👾 BEEP
 
-- [기획](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A7%BE%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)
+- [기획](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A7%BE-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)
 - [figma](https://www.figma.com/file/osxrfSndIx2Gz02SimWT0F/BEEP?node-id=13%3A2)
 - [주요 로직](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%9A%80-Logic)
 - [요구사항 명세서](https://docs.google.com/spreadsheets/d/1W4RHpsRxfoO-nNTMFIKcoCEuSRSBP-RDlsQeBKqIONc/edit?userstoinvite=audxo112@gmail.com&actionButton=1#gid=1368182692)
