@@ -39,8 +39,6 @@ Issue #{이슈번호} feat: blog 데이터 바인딩 직용
 
 * 각 라인은 72자를 초과해서는 안된다.
 
-### footer : issue number
-
 
 ## 커밋 전략
 
