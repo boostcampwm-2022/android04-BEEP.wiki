@@ -17,5 +17,5 @@ Win : (Alt+ Shift + N)
 
 3. Commit, Push 후 Task 닫기  
 
-![issue 연동3](https://user-images.githubusercontent.com/9216335/201017221-a17d3104-fdea-43fd-99b8-82b0397ffe34.png)  
+![Work Flow3 (Ctrl Shift W)](https://user-images.githubusercontent.com/9216335/201018033-5ea6399a-a984-4301-8def-9b74f0e569db.png)  
 Win : (Ctrl + Shift + W)  
