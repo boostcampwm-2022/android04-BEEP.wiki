@@ -1,1 +1,15 @@
-.
+## 작업 Flow
+![Work Flow1](https://user-images.githubusercontent.com/9216335/201013278-b8f61b72-9982-4792-94ac-8b17740ebda3.png)  
+1. Issues 탭에서 새로운 Issue생성
+- Assignees 에 4명을 추가
+- Label 추가
+- Projects 추가
+- Milestone 추가
+
+
+2. Android Studio 
+![Work Flow2_1](https://user-images.githubusercontent.com/9216335/201013436-60dc1e90-7fe6-44ba-a54f-339ab1bb8ea7.png)  
+![Work Flow2_2](https://user-images.githubusercontent.com/9216335/201013564-32c1113d-049a-407f-8491-2bc6ade35c65.png)  
+Win : (Alt+ Shift + N)
+
+
