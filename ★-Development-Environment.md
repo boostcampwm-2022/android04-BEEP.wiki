@@ -43,3 +43,19 @@ File - Settings - Plugins - JSON to Kotlin Class
 
 ![Github Issue](https://user-images.githubusercontent.com/9216335/201004113-d410f639-cdee-4c0b-a68e-311f27ed12ed.png)
 Settings - Plugins - GitHub
+
+## Github 연동
+
+![issue 연동](https://user-images.githubusercontent.com/9216335/201004336-8fb5c609-97c7-4071-a267-2915f3918315.png)  
+**Settings - Tools - Tasks - Servers**
+- Github 추가
+
+![issue 연동2](https://user-images.githubusercontent.com/9216335/201004725-0b8e8d8f-1e85-431b-948b-8d7ebd0bc9d1.png)  
+Repository, branch, API token 입력
+
+![issue 연동3](https://user-images.githubusercontent.com/9216335/201004959-f06eec59-6873-4025-9789-454991333fc4.png)  
+자동으로 생성될 Commit Message 
+- Issues #{number}
+
+![issue 연동4](https://user-images.githubusercontent.com/9216335/201006253-b6e87bcf-70b7-4313-b901-048cb0328ecd.png)
+- Default task 가 뜨면 연동 성공
