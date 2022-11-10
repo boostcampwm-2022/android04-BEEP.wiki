@@ -105,6 +105,8 @@ resolved #number
 
 > 존재하지 않는다면 패스해주세요!
 ```
+모델 이름 컨벤션 정의
+```
 Data
 Model (Room) / Data (Retrofit, Firebase)
 
