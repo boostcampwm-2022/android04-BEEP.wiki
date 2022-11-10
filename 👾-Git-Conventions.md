@@ -3,12 +3,11 @@
 [참고](https://shshksh.notion.site/4994f5f076704b789ccc644bd63310a3)
 
 ```
-feat: blog 데이터 바인딩 직용
+Issue #{이슈번호} feat: blog 데이터 바인딩 직용
 
 - 리사이클러뷰 아이템 onClick, adapter 추가
-
-EOWR-71 blog-databinding // 미정
 ```
+- Issue #{이슈번호} 는 자동생성 된다.
 
 ### type : 커밋의 성격을 나타낸다.
 
