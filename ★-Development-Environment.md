@@ -41,5 +41,5 @@ File - Settings - Plugins - JSON to Kotlin Class
 
 ## Github 를 Settings/Preferences 에서 노출
 
-![Github Issue](https://user-images.githubusercontent.com/9216335/201003703-fedf5e03-1ea7-460a-b6d7-353c07040242.png)
+![Github Issue](https://user-images.githubusercontent.com/9216335/201004113-d410f639-cdee-4c0b-a68e-311f27ed12ed.png)
 Settings - Plugins - GitHub
