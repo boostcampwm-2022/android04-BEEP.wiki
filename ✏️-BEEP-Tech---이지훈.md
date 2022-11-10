@@ -4,6 +4,8 @@
 
 ### 리뷰어 등록을 자동으로 해보자!
 
+[참고](https://goodgid.github.io/Github-CODEOWNERS/#summary)
+
 > 다양한 방법이 존재하지만 Team으로 다루는 방법으로 이야기 해보겠습니다!
 
 <img width="700" alt="스크린샷 2022-11-11 오전 3 04 37" src="https://user-images.githubusercontent.com/53300830/201173126-81d42053-e999-4d43-97fc-9c20d58bfbbc.png">  
@@ -14,6 +16,10 @@
 <img width="700" alt="image" src="https://user-images.githubusercontent.com/53300830/201173655-44e4f2e6-d489-447f-b3f5-750c0e9d6ec1.png">
 
 - Members 탭에 본인이 원하는 팀원을 초대해주세요!
+
+이렇게 하면 PR을 올릴때 해당 팀에 모든 인원이 추가가 될 것입니다!   
+
+만약 특정 인원만을 추가하고 싶다면 팀을 추가하는 방법 말고 `*.java @goodGid1 @goodGid2 @goodGid3` 이런식으로 추가하시면 됩니다!
 
 <img width="339" alt="스크린샷 2022-11-11 오전 3 06 37" src="https://user-images.githubusercontent.com/53300830/201173144-b6e31e47-5285-402a-85f3-1205fc75882a.png">  
 
