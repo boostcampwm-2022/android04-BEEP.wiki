@@ -38,3 +38,8 @@ File - Settings - Plugins - JSON to Kotlin Class
 - Firebase 프로젝트 - 설정 - 디지털 지문 추가  
 - `google-services.json` 파일은 app 모듈 밑에 저장  
 (ignore 여부 확인!)
+
+## Github 를 Settings/Preferences 에서 노출
+
+![Github Issue](https://user-images.githubusercontent.com/9216335/201003703-fedf5e03-1ea7-460a-b6d7-353c07040242.png)
+-Settings - Plugins - GitHub
