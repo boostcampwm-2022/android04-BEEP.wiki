@@ -27,7 +27,7 @@
 - 프로젝트 설정 // TODO
 - [개발 환경 설정](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%98%85-Development-Environment)
 
-## Daily Scrum
+## 🌱 Daily Scrum
 
 - [Day01](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum)  
 - [Day01_why](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A4%94-Why)
