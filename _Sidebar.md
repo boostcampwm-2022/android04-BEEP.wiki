@@ -41,6 +41,7 @@
 - [Day03_why](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A4%94-Why#day-03)
 - [Day04](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-04)
 - [Day04_why](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A4%94-Why#day-04)
+- [설계 공유 피드백](https://docs.google.com/presentation/d/1hQgjlKh6LBTMS5RTpWTTlE2zWaaBRY0DWj1mA6VUEGA/edit#slide=id.g188cd6d6102_0_13)
 
 </div>
 </details>
