@@ -29,6 +29,10 @@
 
 ## 🌱 Daily Scrum
 
+<details>
+<summary>week 1</summary>
+<div markdown="1">
+
 - [Day01](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum)  
 - [Day01_why](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A4%94-Why)
 - [Day02](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-02)
@@ -37,3 +41,6 @@
 - [Day03_why](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A4%94-Why#day-03)
 - [Day04](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-04)
 - [Day04_why](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A4%94-Why#day-04)
+
+</div>
+</details>
