@@ -8,6 +8,8 @@
 
 [안드로이드12 스플래시 대응](https://sungbin.land/%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C12-%EC%8A%A4%ED%94%8C%EB%9E%98%EC%8B%9C-%EB%8C%80%EC%9D%91%ED%95%98%EA%B8%B0-1729f69dc33f)
 
+[Android splash screen. Easy setup for both 11 version and lower, and 12.](https://medium.com/@radomir9720/android-splash-screen-easy-setup-for-both-11-version-and-lower-and-12-287ccb86f9c7)
+
 ## 기프티콘 추가
 
 [이미지 크롭](https://github.com/ArthurHub/Android-Image-Cropper)
