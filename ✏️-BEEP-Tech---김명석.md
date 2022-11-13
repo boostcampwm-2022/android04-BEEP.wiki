@@ -56,8 +56,8 @@ M33,31V17c12,10.9 11.1,10 10,10
 
 ### 곡선을 그리는 명령어
 
-**C x1 y1, x2 y2, x y or c dx1 dy1, dx2 dy2, dx dy**
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/db26b047-4f23-4202-a34b-c56881f778e6/Untitled.png)  
+**C x1 y1, x2 y2, x y or c dx1 dy1, dx2 dy2, dx dy**  
+![image](https://user-images.githubusercontent.com/9216335/201507010-79c0c658-a58c-45c7-8c13-ee14646fcba8.png)  
 처음 2개의 좌표는 제어점, 마지막 좌표는 선이 끝나는 위치
 
 대문자로 이루어져 있는 것은 절대좌표, 소문자로 이루어져 있는것은 상대좌표 라고 이해하면 될듯하다
