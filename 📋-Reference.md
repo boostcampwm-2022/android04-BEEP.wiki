@@ -14,6 +14,8 @@
 
 [이미지 크롭](https://github.com/ArthurHub/Android-Image-Cropper)
 
+[갤러리 페이징](https://youtu.be/07ES0ne-_U8)
+
 ## 바코드
 
 [바코드 생성 with Zxing](https://jamie-dev.tistory.com/88)
