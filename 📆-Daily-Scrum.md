@@ -133,7 +133,9 @@ sealed class 의 자식은 UIModel 을 안붙임
 
 ### 박명범
 
-- 
+* 월 - (기프티콘)세부화면 xml 작성 + 기프티콘 FakeRepository
+* 화, 수 - 세부화면 관련 Room DB 구축
+* 목 - 세부화면과 Room 연동
 
 ### 양수진
 
