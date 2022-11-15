@@ -31,3 +31,32 @@
 ## Coroutine / Flow
 
 [명표님 블로그](https://myungpyo.medium.com/reading-coroutine-official-guide-thoroughly-part-0-20176d431e9d)
+
+## 지문 인식
+
+- BioPrompt
+
+https://developer.android.com/training/sign-in/biometric-auth?hl=ko
+
+- Fingerprint
+
+https://developer.android.com/reference/android/hardware/fingerprint/FingerprintManager
+
+https://new-spring-bom.tistory.com/3
+
+https://learn.microsoft.com/ko-kr/xamarin/android/platform/fingerprint-authentication/creating-a-cryptoobject
+
+https://blog.naver.com/jcosmoss/221381903806
+
+## DataStore
+
+https://velog.io/@y109384/%EC%95%88%EB%85%95-DataStore-%EC%95%88%EB%85%95SharedPreferences-Android-Part-1-Preference-DataStore
+
+https://github.com/PatilShreyas/DataStoreExample
+
+
+
+
+
+
+
