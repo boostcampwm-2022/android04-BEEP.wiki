@@ -6,19 +6,19 @@
 
 ### 바코드 위치
 
-<img src="https://user-images.githubusercontent.com/44221447/201905902-57ba5c7c-1217-493d-81d0-c976c82ba369.png" width="15%" />
+<img src="https://user-images.githubusercontent.com/44221447/201905902-57ba5c7c-1217-493d-81d0-c976c82ba369.png" width="30%" />
 
 휴대폰을 캐셔에게 보여줄 때 손에 가려질 수 있는 위치보다 높은 곳에 바코드 위치
 
 ### 사용 버튼 안내
 
-<img src="https://user-images.githubusercontent.com/44221447/201908798-c6d7415b-4cb8-4091-a643-98f5f7de7c28.png" width="15%" />
+<img src="https://user-images.githubusercontent.com/44221447/201908798-c6d7415b-4cb8-4091-a643-98f5f7de7c28.png" width="30%" />
 
 메모 영역이 길어져서 **사용 버튼**이 화면 밖으로 밀려나 보이지 않으면 버튼으로 바로 이동할 수 있는 버튼 제공
 
 ### 금액권 빠르게 입력
 
-<img src="https://user-images.githubusercontent.com/44221447/201909172-dee6d91b-0abd-430e-af73-a2e03fe2c8df.png" width="15%" />
+<img src="https://user-images.githubusercontent.com/44221447/201909172-dee6d91b-0abd-430e-af73-a2e03fe2c8df.png" width="30%" />
 
 ## 언제 어디서든
 
