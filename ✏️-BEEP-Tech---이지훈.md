@@ -186,15 +186,15 @@ class com.example.mockk_example.Interface$Subclass1
 현재 제가 생각하는 로직은 위와 같습니다.
 
 그런데 여기서 핵심은 **"현재 위치를 기반으로 해당 섹션이 존재하는지 확인을 한다."**  
-그림으로 보면 아래와 같을 것이다.
+대강 그림으로 보자면 아래와 같은 섹션이 만들어질 것입니다.
 
 ![image](https://user-images.githubusercontent.com/53300830/201963916-41f800d7-64fa-4edb-84cf-d178c71cd809.png)
 
-이러한 하나의 섹션을 저장을 해야 하는데 무슨 좌표를 기준으로 저장을 해야하지?.. 내가 알고 있는건 **위도 경도**인데...  
+이러한 하나의 섹션을 룸에 저장을 해야 하는데 무슨 좌표를 기준으로 저장을 해야하지?.. 내가 알고 있는건 **위도 경도**인데...  
 
-- 우선 사각형으로 섹션을 저장한다고 가정을 하면 `왼쪽위, 오른쪽위, 왼쪽아래, 오른쪽아래` 이 정보들이 필요할 것이다.
-- 나는 내 위치에 대한 위도 경도를 알고 있다!
-- 그러면 위도 경도 좌표를 기준으로 계산을 하면 되겠다!
+- 우선 그림처럼 사각형으로 섹션을 저장한다고 가정을 하면 `왼쪽위, 오른쪽위, 왼쪽아래, 오른쪽아래` 즉 꼭짓점의 좌표들이 필요하다
+- 근데 나는 내 위치에 대한 위도 경도(중심 좌표)를 알고 있다!
+- 그러면 내 위치를 기준으로 계산을 하면 되겠다!
 
 ### 😇 위도 경도 좌표를 기준으로 꼭짓점 좌표를 구해보자!
 [기상학 지도에서 위도 1도, 경도 1도는 몇 km일까?](https://m.blog.naver.com/jungjinkim97/222089434441)  
@@ -202,5 +202,35 @@ class com.example.mockk_example.Interface$Subclass1
 [위도 경도 1초간 거리 계산법](https://m.blog.naver.com/PostView.nhn?blogId=bkpark777&logNo=80142944295&proxyReferer=https:%2F%2Fwww.google.co.kr%2F)
 
 > 우선 사전 지식으로 위도,경도 1도당 몇 m인지를 알고 있어야 하는데 여기다가 설명하기엔 너무 길어서 제가 참고한 내용들 위에 다 링크 걸어둘테니 참고해주세요 :) 
+
+```kotlin
+// 지구의 둘레는  2 * 3.14159 * 6380 = 40086km
+// 360도로 나오면 111km가 나온다.
+// 그렇기에 1도는 180 / (1 * 3.14159 * 6380)
+private fun latitudeInDifference(diff: Int): Double {
+    return diff * 180.0 / (Math.PI * earth)
+}
+
+// 그럼 경도1도의 길이는 어떻게 구하는걸까?
+// 2 * 3.14159 * R * cos A / 360 인 것이다!..
+// 경도 1도는 180 / (1 * 3.14159 * 6380 * cos(radians(latitude))
+private fun longitudeInDifference(longitude: Double, diff: Int): Double {
+    return diff * 180 / (Math.PI * earth * cos(Math.toRadians(longitude)))
+}
+```
+> 물론 이 공식이 틀렸을 수도 있습니다... 나름 열심히 읽어보고 구현을 한건데 혹시나 틀렸으면 슬쩍 DM 주시면 감사하겠습니다!
+
+- 이러한 공식으로 latitude, longitude를 구했습니다.
+- 그러면 중앙 좌표랑 각 꼭짓점 좌표들을 찍으면 아래와 같습니다!
+![image](https://user-images.githubusercontent.com/53300830/201969820-eb384031-649a-46b6-93e2-18a047e1191b.png)
+
+이렇게 구한 좌표들을 토대로 이제 Room에 저장하고 불러올때 내 좌표가 Room에 저장된 좌표 안에 존재하는지 확인을 하면 됩니다!!  
+
+> 물론 아직 끝난 것은 아닙니다.   
+> 이제 저장하고 불러오는 것을 어떻게 그리고 이렇게 했을때의 단점도 존재하기 때문에 그 점들을 하나하나 처리해나가야죠 :) 
+
+![image](https://user-images.githubusercontent.com/53300830/201970063-3e3e53d3-d189-4009-80cb-70e189f3c606.png)
+
+
 
 
