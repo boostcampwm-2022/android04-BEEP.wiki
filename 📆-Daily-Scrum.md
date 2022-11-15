@@ -157,6 +157,26 @@ sealed class 의 자식은 UIModel 을 안붙임
 ![image](https://user-images.githubusercontent.com/53300830/201588925-c6dc5f7e-be26-491c-9b59-927af8f30806.png)
 
 
+## ✅ Daily 07
 
+> 새벽 내에 올라온 PR들에 관한 이야기를 했습니다. 
 
+- 명석
+    - PagingData cachedIn이 사용되는 이유가 뭘까
+        - 안 붙여도 작동은 되는데, 여러번 왔다갔다 하면 앱이 터짐. 아마 캐시에 접근하려고 하면 터지는 것 같음
+        - 어떻게 구현되어 있는지 살펴봤는데 `shareIn`으로 구현되어 있어서 `stateIn`으로 바꿔주는 의미가 있나 싶더라고요
+        - `collect`할 때 경고 뜨는 것은 코루틴 라이브러리 버전이 완전 예전 것이어서 그랬던 거였음~ 
+    - cacheIn은 뷰모델에서 하는 게 맞을까요?
+        - 네. 그정도의 가공은 뷰모델이 맞을 듯
+    - 왜 페이징은 콜드로 넘겨줄까요?
+        - 핫일 때는 전부 다 갖고 있어야 하니까 콜드로 주는게 아닐까요? 콜드면 조금씩 들고 있어도 되니까요
+        - BindingAdapter로 핫 스트림으로 변경했었던 것을 삭제
+
+- 명범
+    - 상세화면에서 기프티콘 사용 버튼을 화면 하단에 붙이니 못생겨서 칩으로 변경. 버튼이 화면 아래에 있을 때 칩을 누르면 아래로 이동
+    - isVisible이 setFlag가 될 때 invalidate 됨을 확인함
+
+- 지훈
+    - LocationManager -> FusedLocationProvider
+    - 시간 계산에 9시간의 오차가 있을 거에요 - 명석 - 
 
