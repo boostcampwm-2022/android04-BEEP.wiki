@@ -4,6 +4,8 @@
 <summary>🔥 Firebase Google 로그인 세팅 중 겪은 오류</summary>
 <div markdown="1">
 
+## 🔥 Firebase Google 로그인 세팅 중 겪은 오류
+
 ### 1. google-services.json 
 
 ![image](https://user-images.githubusercontent.com/69582122/201480972-b9f4456a-f32a-45d8-a8ee-694e6b843800.png)
