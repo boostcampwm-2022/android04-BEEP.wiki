@@ -42,7 +42,28 @@
 ![제목 없는 다이어그램-페이지-1 drawio (1)](https://user-images.githubusercontent.com/53300830/201174939-a084bffa-c279-4a4e-97cf-b806cc516d07.png)
 
 
-## Mockk
+## 🤔 Mockk
+
+```gradle
+testImplementation 'junit:junit:4.12' // junit
+androidTestImplementation("org.mockito:mockito-android:2.24.5")
+testImplementation 'org.mockito:mockito-inline:2.21.0'
+
+// kotlin을 사용한다면 core보다는 inline을 추천한다!
+testImplementation 'org.mockito:mockito-inline:2.21.0'
+// testImplementation 'org.mockito:mockito-core:2.28.2'
+```
+
+```gradle
+// java.lang.RuntimeException: Method toString in android.content.pm.PackageInfo not mocked. See http://g.co/androidstudio/not-mocked for details.
+// 위와같은 에러가 뜬다면 아래 설정이 됐는지 꼭 확인해주세요! 
+android {
+    ...
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+}
+```
 
 [공식문서](https://mockk.io/)  
 
@@ -102,6 +123,52 @@ mock.anyMethod(1, 3)
 verify { mock.someMethod(1) }
 verify { mock.anyMethod(any(), 3) }
 ```
+
+### 그럼 mockk는 어떻게 생성되고 있던걸까?
+
+[참고 블로그](https://zenn.dev/oboenikui/articles/af44c158f9fa35)
+
+```kotlin
+open class OpenClass
+class FinalClass
+abstract class AbstractClass
+interface Interface
+
+class ExampleTest {
+    @Test
+    fun `mock instance class`() {
+        val o: OpenClass = mockk()
+        val f: FinalClass = mockk()
+        val a: AbstractClass = mockk()
+        val i: Interface = mockk()
+
+        println(o::class)
+        println(f::class)
+        println(a::class)
+        println(i::class)
+    }
+}
+```
+
+- 그러면 이건 어떤 출력이 나올까?
+- o는 OpenClass f는 FinalClass 이런식으로 출력이 나올까?
+
+```
+com.example.mockk_example.OpenClass
+class com.example.mockk_example.FinalClass
+class com.example.mockk_example.AbstractClass$Subclass0
+class com.example.mockk_example.Interface$Subclass1
+```
+
+- 전혀 예상하지 못한 결과이다.
+- 일반 클래스는 지정한 클래스의 인스턴스가 생성됐지만 추상 클래스나 인터페이스의 경우 subClass가 생성 됐다.
+- Java는 인터페이스나 추상 클래스의 인스턴스를 그대로 생성할 수 없기 때문에 Mock 인스턴스를 생성할때도 같은 제약이 적용이 된다!
+
+> AbstractClass$Subclass0 / Interface$Subclass1 어떻게 생성이 된건지 궁금하신 분들은 ByteBuddy 라는 라이브러리를 좀 더 자세히 보면 좋을거 같습니다 [참고 링크](https://github.com/mockk/mockk/blob/1.10.3/agent/jvm/src/main/kotlin/io/mockk/proxy/jvm/transformation/InliningClassTransformer.kt)
+
+
+
+
 
 
 
