@@ -10,6 +10,16 @@
 
 휴대폰을 캐셔에게 보여줄 때 손에 가려질 수 있는 위치보다 높은 곳에 바코드 위치
 
+### 사용 버튼 안내
+
+<img src="https://user-images.githubusercontent.com/44221447/201908798-c6d7415b-4cb8-4091-a643-98f5f7de7c28.png" width="15%" />
+
+메모 영역이 길어져서 **사용 버튼**이 화면 밖으로 밀려나 보이지 않으면 버튼으로 바로 이동할 수 있는 버튼 제공
+
+### 금액권 빠르게 입력
+
+<img src="https://user-images.githubusercontent.com/44221447/201909172-dee6d91b-0abd-430e-af73-a2e03fe2c8df.png" width="15%" />
+
 ## 언제 어디서든
 
 ![image](https://user-images.githubusercontent.com/44221447/201905620-0b72f322-31ed-431c-8539-83d78b330e18.png)
