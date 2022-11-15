@@ -1,16 +1,8 @@
 > 양수진의 기술 블로그
 
 <details>
-<summary>토글 접기/펼치기</summary>
+<summary>## 🔥 Firebase Google 로그인 세팅 중 겪은 오류</summary>
 <div markdown="1">
-
-안녕
-
-</div>
-</details>
-
-## 🔥 Firebase Google 로그인 세팅 중 겪은 오류
-
 ### 1. google-services.json 
 
 ![image](https://user-images.githubusercontent.com/69582122/201480972-b9f4456a-f32a-45d8-a8ee-694e6b843800.png)
@@ -116,3 +108,9 @@ Firebase 인증을 요청할 `presentation` 모듈의 최상위 폴더에 `googl
 > 실제 디바이스에서 실행시키면 정상적으로 나타납니다.
 
 ![image](https://user-images.githubusercontent.com/69582122/201482223-825c689b-4a12-455c-86e5-b06d66a964db.png)
+
+</div>
+</details>
+
+
+
