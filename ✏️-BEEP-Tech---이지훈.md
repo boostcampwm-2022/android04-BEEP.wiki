@@ -42,4 +42,67 @@
 ![제목 없는 다이어그램-페이지-1 drawio (1)](https://user-images.githubusercontent.com/53300830/201174939-a084bffa-c279-4a4e-97cf-b806cc516d07.png)
 
 
+## Mockk
+
+[공식문서](https://mockk.io/)  
+
+### 모의 객체 생성
+
+```kotlin
+// 1. mockk<타입>()
+private val mockValidator1 = mockk<CreationValidator>()
+// 2. 타입 추론
+private val mockValidator2 : CreationValidator = mockk()
+```
+
+### Answer 정의
+
+``` kotlin
+@Test
+fun someMockTest() {
+    every { mock.someMethod(1) } returns "YES" // "YES" 리턴
+    every { mock.someMethod(2) } throws SomeException() // 오류 발생
+    every { mock.call() } just Runs // Unit 함수 실행
+    
+    assertEquals("OK", mock.someMethod(1))
+    assertThrows<SomeException> { mock.someMethod(2) }
+}
+```
+
+- 임의의 인자 값과 일치하도록 하는 것도 가능하다.
+
+```kotlin
+@Test
+fun someMockTest() {
+    every { mock.anyMethod(any(), 3) } returns "YSE"
+    assertEquals("YSE, mock.anyMethod(10, 3))
+}
+```
+
+- Relaxed Mock
+- Mocck은 호출 대상에 대한 스텁 정의를 하지 않으면 오류를 발생한다.
+
+```kotlin
+val mock = mockk<Some>()
+mock.someMethod(1) // --> io.mockk.MockKException: no answer found for: Some(#1).someMethod(1)
+```
+
+```kotlin 
+val mock = mockk<Some>(relaxed = true)
+mock.someMethod(1) // --> 0 리턴
+```
+
+### 호출 여부 검증
+```kotlin 
+val mock = mockk<Some>(relaxed = true)
+
+mock.someMethod(1)
+mock.anyMethod(1, 3)
+
+verify { mock.someMethod(1) }
+verify { mock.anyMethod(any(), 3) }
+```
+
+
+
 
