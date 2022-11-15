@@ -166,10 +166,6 @@ class com.example.mockk_example.Interface$Subclass1
 
 > AbstractClass$Subclass0 / Interface$Subclass1 어떻게 생성이 된건지 궁금하신 분들은 ByteBuddy 라는 라이브러리를 좀 더 자세히 보면 좋을거 같습니다 [참고 링크](https://github.com/mockk/mockk/blob/1.10.3/agent/jvm/src/main/kotlin/io/mockk/proxy/jvm/transformation/InliningClassTransformer.kt)
 
+## 🎓 카카오 검색 결과 캐싱
 
-
-
-
-
-
-
+> 
