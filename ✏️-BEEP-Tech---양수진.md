@@ -1,6 +1,6 @@
 > 양수진의 기술 블로그
 
-details>
+<details>
 <summary>토글 접기/펼치기</summary>
 <div markdown="1">
 
