@@ -20,6 +20,13 @@
 
 <img src="https://user-images.githubusercontent.com/44221447/201909172-dee6d91b-0abd-430e-af73-a2e03fe2c8df.png" width="30%" />
 
+### 보안성과 사용성 모두 잡자
+
+- 기프티콘(바코드)도 사유재산이다! 바코드 살짝만 노출되도 그대로 스틸당하고 누구한테 스틸당했는지도 모르게 되는 기프티콘의 현실...
+- BEEP 에서는 보안 인증을 한 후에 바코드를 볼 수 있다
+- 비밀번호 치고 있을 시간에 지문 인식으로 빠르게 보안 인증 가능!
+- (물론 PIN 방식도 제공)
+
 ## 언제 어디서든
 
 ![image](https://user-images.githubusercontent.com/44221447/201905620-0b72f322-31ed-431c-8539-83d78b330e18.png)
