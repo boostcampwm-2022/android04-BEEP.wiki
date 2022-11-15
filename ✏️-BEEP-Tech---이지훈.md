@@ -214,8 +214,8 @@ private fun latitudeInDifference(diff: Int): Double {
 // 그럼 경도1도의 길이는 어떻게 구하는걸까?
 // 2 * 3.14159 * R * cos A / 360 인 것이다!..
 // 경도 1도는 180 / (1 * 3.14159 * 6380 * cos(radians(latitude))
-private fun longitudeInDifference(longitude: Double, diff: Int): Double {
-    return diff * 180 / (Math.PI * earth * cos(Math.toRadians(longitude)))
+private fun longitudeInDifference(latitude: Double, diff: Int): Double {
+    return diff * 180 / (Math.PI * earth * cos(Math.toRadians(latitude)))
 }
 ```
 > 물론 이 공식이 틀렸을 수도 있습니다... 나름 열심히 읽어보고 구현을 한건데 혹시나 틀렸으면 슬쩍 DM 주시면 감사하겠습니다!
