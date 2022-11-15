@@ -185,7 +185,6 @@ class com.example.mockk_example.Interface$Subclass1
 
 현재 제가 생각하는 로직은 위와 같습니다.
 
-
 그런데 여기서 핵심은 **"현재 위치를 기반으로 해당 섹션이 존재하는지 확인을 한다."**  
 그림으로 보면 아래와 같을 것이다.
 
@@ -196,4 +195,12 @@ class com.example.mockk_example.Interface$Subclass1
 - 우선 사각형으로 섹션을 저장한다고 가정을 하면 `왼쪽위, 오른쪽위, 왼쪽아래, 오른쪽아래` 이 정보들이 필요할 것이다.
 - 나는 내 위치에 대한 위도 경도를 알고 있다!
 - 그러면 위도 경도 좌표를 기준으로 계산을 하면 되겠다!
+
+### 😇 위도 경도 좌표를 기준으로 꼭짓점 좌표를 구해보자!
+[기상학 지도에서 위도 1도, 경도 1도는 몇 km일까?](https://m.blog.naver.com/jungjinkim97/222089434441)  
+[Calculate distance -> 거의 논문](http://www.movable-type.co.uk/scripts/latlong.html)  
+[위도 경도 1초간 거리 계산법](https://m.blog.naver.com/PostView.nhn?blogId=bkpark777&logNo=80142944295&proxyReferer=https:%2F%2Fwww.google.co.kr%2F)
+
+> 우선 사전 지식으로 위도,경도 1도당 몇 m인지를 알고 있어야 하는데 여기다가 설명하기엔 너무 길어서 제가 참고한 내용들 위에 다 링크 걸어둘테니 참고해주세요 :) 
+
 
