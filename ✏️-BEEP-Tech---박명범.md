@@ -52,8 +52,6 @@ ASCII 코드를 사용한다. 즉, 숫자+문자 조합 혹은 숫자만 등등 
 
 띄어쓰기도 바코드로 만들 수 있다
 
-![SmartSelect_20221116-153914_GiftyBox.jpg](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/bce1896f-e2f7-4b47-9403-ce38055d2544/SmartSelect_20221116-153914_GiftyBox.jpg)
-
 *원본*
 
 <img src="https://user-images.githubusercontent.com/44221447/202121635-a2522b46-cf3e-4faa-aa96-ea3ba1bcbeee.png" width="30%" />
