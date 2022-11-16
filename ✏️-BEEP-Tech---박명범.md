@@ -47,3 +47,25 @@ ASCII 코드를 사용한다. 즉, 숫자+문자 조합 혹은 숫자만 등등 
 그리고 SHIFT 문자를 사용하면 바코드 중간에서 코드셋을 변경할 수도 있다. 특히 `CODE-C` 를 사용하면 하나의 단위에 2개의 숫자를 사용할 수 있어서 더 많은 정보를 한 번에 표현할 수도 있다
 
 [참고](https://www.keyence.co.kr/ss/products/auto_id/barcode_lecture/basic/code128/)
+
+### 바코드에 띄어쓰기도 포함되나?
+
+띄어쓰기도 바코드로 만들 수 있다
+
+![SmartSelect_20221116-153914_GiftyBox.jpg](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/bce1896f-e2f7-4b47-9403-ce38055d2544/SmartSelect_20221116-153914_GiftyBox.jpg)
+
+*원본*
+
+![image](https://user-images.githubusercontent.com/44221447/202121635-a2522b46-cf3e-4faa-aa96-ea3ba1bcbeee.png)
+
+밑에 숫자에는 띄어쓰기가 포함되어 있다. 이 띄어쓰기가 포함된 바코드일까?
+
+*띄어쓰기 포함*
+
+![image](https://user-images.githubusercontent.com/44221447/202121429-6aa3402c-a672-43fd-abf9-9d4751f23269.png)
+
+*띄어쓰기 미포함*
+
+![image](https://user-images.githubusercontent.com/44221447/202121532-b82f8bf1-fb82-48c5-bbe2-bbba4d14092a.png)
+
+비교를 해보면 띄어쓰기가 포함되지 않은 바코드와 일치하는 것을 알 수 있다. 우리도 띄어쓰기를 제외한 바코드를 만들고, 숫자를 보여줄 땐 4개씩 끊어서 보여주면 될 듯 하다
