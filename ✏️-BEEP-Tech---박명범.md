@@ -56,16 +56,16 @@ ASCII 코드를 사용한다. 즉, 숫자+문자 조합 혹은 숫자만 등등 
 
 *원본*
 
-![image](https://user-images.githubusercontent.com/44221447/202121635-a2522b46-cf3e-4faa-aa96-ea3ba1bcbeee.png)
+<img src="https://user-images.githubusercontent.com/44221447/202121635-a2522b46-cf3e-4faa-aa96-ea3ba1bcbeee.png" width="30%" />
 
 밑에 숫자에는 띄어쓰기가 포함되어 있다. 이 띄어쓰기가 포함된 바코드일까?
 
 *띄어쓰기 포함*
 
-![image](https://user-images.githubusercontent.com/44221447/202121429-6aa3402c-a672-43fd-abf9-9d4751f23269.png)
+<img src="https://user-images.githubusercontent.com/44221447/202121429-6aa3402c-a672-43fd-abf9-9d4751f23269.png" width="30%" />
 
 *띄어쓰기 미포함*
 
-![image](https://user-images.githubusercontent.com/44221447/202121532-b82f8bf1-fb82-48c5-bbe2-bbba4d14092a.png)
+<img src="https://user-images.githubusercontent.com/44221447/202121532-b82f8bf1-fb82-48c5-bbe2-bbba4d14092a.png" width="30%" />
 
 비교를 해보면 띄어쓰기가 포함되지 않은 바코드와 일치하는 것을 알 수 있다. 우리도 띄어쓰기를 제외한 바코드를 만들고, 숫자를 보여줄 땐 4개씩 끊어서 보여주면 될 듯 하다
