@@ -210,4 +210,5 @@ sealed class 의 자식은 UIModel 을 안붙임
 - 텍스트 스타일 추가
 - Material Theme 적용
   - 버튼 테마 안 먹던 문제 **명석님** 도움으로 `MaterialButtonStyle` 로 지정하여 해결
-  - 툴바 타이틀에 colorOnPrimary 가 먹지 않는 문제 존재
+  - 툴바 타이틀에 colorOnPrimary 가 먹지 않는 문제 존재 -> 기본적으로 title 색상은 theme 을 따르지 않고 검정색만 사용하는 것을 확인. 따로 지정해야 한다
+  - BottomSheetDialog 에서 Theme 이 안 먹는 문제 -> BottomSheetDialog 가 따로 Theme 을 관리하고 있는 것으로 추정
