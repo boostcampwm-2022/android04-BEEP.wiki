@@ -191,7 +191,7 @@ sealed class 의 자식은 UIModel 을 안붙임
 ### 지훈
 
 - Mokk 관련 정리
-- 위치 캐싱한 이유 정리
+- [위치 캐싱한 이유](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%9D%B4%EC%A7%80%ED%9B%88#-%EC%B9%B4%EC%B9%B4%EC%98%A4-%EA%B2%80%EC%83%89-%EA%B2%B0%EA%B3%BC-%EC%BA%90%EC%8B%B1) 정리
 - 사용자 위치 중심으로 나눌 지 고민
   - 겹치는 영역이 발생한다
 - (수진) 좌표를 거리 단위가 아닌 모듈러 연산으로 그룹핑
