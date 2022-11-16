@@ -12,4 +12,13 @@
 - Domain - User
 - Data - UserEntity(Room) / UserData(Retrofit, Firebase)
 
+### Room 관련 네이밍 컨벤션
+- 요청을 하고서 응답값이 있는 경우 : get~
+- 요청을 하고서 응닫값이 없는 경우 : fetch~
+- 값을 넣는 경우 : insert
+- 값을 변경하는 경우 : update
+- 값을 지우는 경우 : delete
+
+> 대부분 Query문의 네이밍을 따라가면 될거 같습니다 👍 
+
 
