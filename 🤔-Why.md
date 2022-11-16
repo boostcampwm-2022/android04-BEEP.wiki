@@ -261,3 +261,10 @@ Data 레이어에서 가져와야 하는데 파일의 유무를 확인하기 위
 - 수십 조 개의 UUID(v4)를 생성할 때 단 하나의 중복될 확률은 인간이 매년 하늘에서 운석에 맞을 확률과 같다
 - 그 확률은 0.00000000006% 이다
 - 출처: [UUID 가 겹칠 확률](https://kingofbackend.tistory.com/173)
+
+## Day08
+
+### 지도를 캐싱하는 이유
+
+[왜 지도를 캐싱하게 됐을까](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%9D%B4%EC%A7%80%ED%9B%88#-%EC%B9%B4%EC%B9%B4%EC%98%A4-%EA%B2%80%EC%83%89-%EA%B2%B0%EA%B3%BC-%EC%BA%90%EC%8B%B1)
+
