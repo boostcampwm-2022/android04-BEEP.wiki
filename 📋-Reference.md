@@ -15,6 +15,7 @@
 ## 바코드
 
 [바코드 생성 with Zxing](https://jamie-dev.tistory.com/88)
+
 [바코드 생성2 with Zxing](https://www.brightec.co.uk/blog/howto-creating-barcode-kotlin-android) <- 선택
 
 ## 지도
