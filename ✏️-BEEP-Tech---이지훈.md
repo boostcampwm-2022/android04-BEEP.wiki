@@ -221,7 +221,8 @@ private fun longitudeInDifference(latitude: Double, diff: Int): Double {
 > 물론 이 공식이 틀렸을 수도 있습니다... 나름 열심히 읽어보고 구현을 한건데 혹시나 틀렸으면 슬쩍 DM 주시면 감사하겠습니다!
 
 - 이러한 공식으로 latitude, longitude를 구했습니다.
-- 그러면 중앙 좌표랑 각 꼭짓점 좌표들을 찍으면 아래와 같습니다!
+- 그러면 중앙 좌표랑 각 꼭짓점 좌표들을 찍으면 아래와 같습니다!  
+
 ![image](https://user-images.githubusercontent.com/53300830/201969820-eb384031-649a-46b6-93e2-18a047e1191b.png)
 
 이렇게 구한 좌표들을 토대로 이제 Room에 저장하고 불러올때 내 좌표가 Room에 저장된 좌표 안에 존재하는지 확인을 하면 됩니다!!  
