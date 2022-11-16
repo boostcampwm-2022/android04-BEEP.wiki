@@ -180,3 +180,24 @@ sealed class 의 자식은 UIModel 을 안붙임
     - LocationManager -> FusedLocationProvider
     - 시간 계산에 9시간의 오차가 있을 거에요 - 명석 - 
 
+## ✅ Daily 08
+
+### 수진
+
+- 지문 인식 구현한 내용 공유
+- 지문 인식 UI를 `BottomDialog` 로 만들고 `show()` 해줘야 보여진다
+- 바로 사용할 수 있는 형태로 수정할 예정
+
+### 지훈
+
+- Mokk 관련 정리
+- 위치 캐싱한 이유 정리
+- 사용자 위치 중심으로 나눌 지 고민
+  - 겹치는 영역이 발생한다
+- (수진) 좌표를 거리 단위가 아닌 모듈러 연산으로 그룹핑
+
+<img src="https://user-images.githubusercontent.com/44221447/202063684-35e14cc9-f4d1-4d51-86ee-63a317170a2d.png" width="50%" />
+
+### 명석
+
+- 
