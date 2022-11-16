@@ -200,4 +200,14 @@ sealed class 의 자식은 UIModel 을 안붙임
 
 ### 명석
 
-- 
+- 갤러리 구현한 내용 공유
+- 사진 선택 시 선택된 사진 UI 고민
+  - position 을 넘겨주고 NotifiItemChanged(position) 을 호출하면 되긴 하지만 이미지와 함께 하얗게 깜빡거리는 현상이 발생한다
+  - xml 에 selection 객체를 다시 넘겨줘서 처리함 (멘토님께 질문 예정)
+
+### 명범
+
+- 텍스트 스타일 추가
+- Material Theme 적용
+  - 버튼 테마 안 먹던 문제 **명석님** 도움으로 `MaterialButtonStyle` 로 지정하여 해결
+  - 툴바 타이틀에 colorOnPrimary 가 먹지 않는 문제 존재
