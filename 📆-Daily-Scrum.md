@@ -185,7 +185,7 @@ sealed class 의 자식은 UIModel 을 안붙임
 ### 수진
 
 - 지문 인식 구현한 내용 공유
-- 지문 인식 UI를 `BottomDialog` 로 만들고 `show()` 해줘야 보여진다
+- FingerprintManager의 경우 지문 인식 UI를 `BottomDialog` 로 만들고 `show()` 해줘야 지문 인증을 시작할 수 있다.
 - 바로 사용할 수 있는 형태로 수정할 예정
 
 ### 지훈
