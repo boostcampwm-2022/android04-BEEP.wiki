@@ -5,7 +5,7 @@
 ## `XML` EditText 의 labelFor 에 대해 알아보자
 
 <details>
-<summary>  바코드에 대해 알아보자!</summary>
+<summary> 🧐 바코드에 대해 알아보자!</summary>
 <div markdown="1">
 
 ### 바코드의 종류
