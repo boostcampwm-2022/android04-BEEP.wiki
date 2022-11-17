@@ -1,6 +1,8 @@
 > 김명석 기술 블로그
 
-## ✂️ 벡터 이미지를 편집해보자
+<details>
+<summary> ✂️ 벡터 이미지를 편집해보자!</summary>
+<div markdown="1">
 
 ![image](https://user-images.githubusercontent.com/9216335/201506512-7b7a0ab7-e69c-4aa8-a439-78537185c004.png)  
 
@@ -65,3 +67,6 @@ M33,31V17c12,10.9 11.1,10 10,10
 ![image](https://user-images.githubusercontent.com/9216335/201506687-54d4d60a-d519-4489-ac70-fe912e9f7a62.png)
 
 직접 처음부터 그리기는 힘들지만 적당히 수정해 보는건 어렵지 않을듯하다 
+
+</div>
+</details>
