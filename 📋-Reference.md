@@ -56,6 +56,10 @@ https://velog.io/@y109384/%EC%95%88%EB%85%95-DataStore-%EC%95%88%EB%85%95SharedP
 
 https://github.com/PatilShreyas/DataStoreExample
 
+## Room
+
+[일대다 관계](https://developer.android.com/training/data-storage/room/relationships)
+
 
 
 
