@@ -212,3 +212,30 @@ sealed class 의 자식은 UIModel 을 안붙임
   - 버튼 테마 안 먹던 문제 **명석님** 도움으로 `MaterialButtonStyle` 로 지정하여 해결
   - 툴바 타이틀에 colorOnPrimary 가 먹지 않는 문제 존재 -> 기본적으로 title 색상은 theme 을 따르지 않고 검정색만 사용하는 것을 확인. 따로 지정해야 한다
   - BottomSheetDialog 에서 Theme 이 안 먹는 문제 -> BottomSheetDialog 가 따로 Theme 을 관리하고 있는 것으로 추정
+
+## ✅ Daily 09
+
+- DatePickerDialog 를 사용하던 도중 버튼의 색이 적용이 되지 않던 문제 
+  - [구글코드](https://android.googlesource.com)[https://android.googlesource.com] 를 확인
+  - Dialog 를 show 하기 전에는 AlartController 에서 inflate 를 하지 않아 색을 show 이후에 적용하는 방식으로 해결
+
+- Handler(Looper.getMainLooper()) 를 이용하여 biometricPrompt.authenticate 를 실행 해야 하는 이유 
+  - 지문 인식을 요청 하는 코드가 Fragment 가 생성될 때 실행을 하다 보니 Fragment의 Transaction과 biometric 에서 FragmentDialog 의 Transaction 각각이 실행이되 앱이 죽는 현상을 방지하기 위해 biometric 의 실행을 미룸
+  - 실행만 미루면 되기 때문에 CoroutineScope(Dispatchers.Main).launch 를 이용하여 대체하고 job 을 이용하여 정리
+  - activity를 변수로 받고 있기 때문에 activity.lifecycleScope.launch(Dispatchers.Main) 을 사용하면 job을 정리 할 필요가 없음
+  - activity.lifecycleScope.launch를 이용하게 된다면 Dispatchers.Main.immediate 이기 때문에 Transaction의 충돌이 일어납니다 
+  - 인증 방식이 바로 실행이 아니라 선택을 하는 플로우가 생겨서 이제 동작을 미룰 필요가 없어졌다.
+
+- 읽기 힘든 코드는 가능하면 주석과 플로우를 작성하자
+```
+/*
+* CropWindow 의 가로와 세로가 화면의 50% 이하의 크기가 된다면,
+* CropWindow 은 (1 <= a < 2) 의 값을 곱해도 화면 보다 크지 않기 때문에 scale 이 1 이상이 된다.
+* 1.5 를 곱해 주는 이유는 한번에 너무 많이 커지는 것이 부담 스럽기 때문이다
+*/
+if (zoom < MAX_ZOOM && cropWidth < width / 2f && cropHeight < height / 2f) {
+    val scaleW = width / cropWidth * 1.5f
+    val scaleH = height / cropHeight * 1.5f
+    newZoom = minOf(scaleW * zoom, scaleH * zoom, MAX_ZOOM)
+}
+```
