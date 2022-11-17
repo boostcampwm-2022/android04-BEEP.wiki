@@ -4,7 +4,9 @@
 
 ## `XML` EditText 의 labelFor 에 대해 알아보자
 
-## 바코드에 대해 알아보자
+<details>
+<summary>  바코드에 대해 알아보자!</summary>
+<div markdown="1">
 
 ### 바코드의 종류
 
@@ -67,3 +69,6 @@ ASCII 코드를 사용한다. 즉, 숫자+문자 조합 혹은 숫자만 등등 
 <img src="https://user-images.githubusercontent.com/44221447/202121532-b82f8bf1-fb82-48c5-bbe2-bbba4d14092a.png" width="30%" />
 
 비교를 해보면 띄어쓰기가 포함되지 않은 바코드와 일치하는 것을 알 수 있다. 우리도 띄어쓰기를 제외한 바코드를 만들고, 숫자를 보여줄 땐 4개씩 끊어서 보여주면 될 듯 하다
+
+</div>
+</details>
