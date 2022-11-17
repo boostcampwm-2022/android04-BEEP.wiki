@@ -1,8 +1,8 @@
 > 이지훈의 기술 블로그
 
-## 👨‍🔧 자동화
-
-### 리뷰어 등록을 자동으로 해보자!
+<details>
+<summary> 👨‍🔧 리뷰어 등록을 자동으로 해보자!</summary>
+<div markdown="1">
 
 [참고](https://goodgid.github.io/Github-CODEOWNERS/#summary)
 
@@ -35,14 +35,23 @@
 
 <img width="800" alt="image" src="https://user-images.githubusercontent.com/53300830/201261874-6aa2584b-b4ce-4fd3-aaec-3d6cd6876a45.png">
 
-## 😇 아키텍처 
+</div>
+</details>
 
-### 내가 생각한 클린 아키텍처 구조!
+<details>
+<summary> 😇 아키텍처</summary>
+<div markdown="1">
+
+> 제가 이해하고 있는 클린 아키텍처의 구조 입니다.
 
 ![제목 없는 다이어그램-페이지-1 drawio (1)](https://user-images.githubusercontent.com/53300830/201174939-a084bffa-c279-4a4e-97cf-b806cc516d07.png)
 
+</div>
+</details>
 
-## 🤔 Mockk
+<details>
+<summary> 🤔 Mockk</summary>
+<div markdown="1">
 
 ```gradle
 testImplementation 'junit:junit:4.12' // junit
@@ -166,7 +175,12 @@ class com.example.mockk_example.Interface$Subclass1
 
 > AbstractClass$Subclass0 / Interface$Subclass1 어떻게 생성이 된건지 궁금하신 분들은 ByteBuddy 라는 라이브러리를 좀 더 자세히 보면 좋을거 같습니다 [참고 링크](https://github.com/mockk/mockk/blob/1.10.3/agent/jvm/src/main/kotlin/io/mockk/proxy/jvm/transformation/InliningClassTransformer.kt)
 
-## 🎓 카카오 검색 결과 캐싱
+</div>
+</details>
+
+<details>
+<summary> 🎓 카카오 검색 결과 캐싱</summary>
+<div markdown="1">
 
 > 어쩌다보니 카카오 검색 결과를 캐싱을 하게 된 사람의 이야기입니다...
 
@@ -232,6 +246,8 @@ private fun longitudeInDifference(latitude: Double, diff: Int): Double {
 
 ![image](https://user-images.githubusercontent.com/53300830/201970063-3e3e53d3-d189-4009-80cb-70e189f3c606.png)
 
+</div>
+</details>
 
 
 
