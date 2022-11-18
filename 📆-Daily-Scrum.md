@@ -245,3 +245,15 @@ if (zoom < MAX_ZOOM && cropWidth < width / 2f && cropHeight < height / 2f) {
 [2주차 데모](https://docs.google.com/presentation/d/197xuP0veUV9t0MPGSLcaFbzDwjjppamonRsy3jx_Mc4/edit#slide=id.g18fe3eaf590_0_5)  
 
 - 우리끼리의 기술 공유 && 서로의 로직이나 코드를 완벽하게 이해하는 시간을 정해보기
+
+### 김명석
+- 좋았던점
+기본적인 작업을 거의다 진행되어 4주차 부터는 다듬는 작업을 진행할 수 있을것 같다 
+
+- 아쉬운점
+작업한 내용에대해 정리할 시간이 적었고 
+일반적이지 않은 내용에 대해 주석이 필요해 보였다 
+그리고 로직에 대한 플로우에 대해 정리를 해둬야 좋겠다는 생각을 하게되었다 
+
+- 개선
+메모와 정리에 조금더 신경을 써야겠다 
