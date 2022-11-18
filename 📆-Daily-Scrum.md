@@ -239,3 +239,9 @@ if (zoom < MAX_ZOOM && cropWidth < width / 2f && cropHeight < height / 2f) {
     newZoom = minOf(scaleW * zoom, scaleH * zoom, MAX_ZOOM)
 }
 ```
+
+## ✅ Daily 10
+
+[2주차 데모](https://docs.google.com/presentation/d/197xuP0veUV9t0MPGSLcaFbzDwjjppamonRsy3jx_Mc4/edit#slide=id.g18fe3eaf590_0_5)  
+
+- 우리끼리의 기술 공유 && 서로의 로직이나 코드를 완벽하게 이해하는 시간을 정해보기
