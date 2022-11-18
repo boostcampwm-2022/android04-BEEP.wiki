@@ -14,9 +14,6 @@
 
 ## 바코드
 
-## 공유할 블로그 / 깃허브
-[skydoves](https://github.com/skydoves)
-
 [바코드 생성 with Zxing](https://jamie-dev.tistory.com/88)
 
 [바코드 생성2 with Zxing](https://www.brightec.co.uk/blog/howto-creating-barcode-kotlin-android) <- 선택
@@ -65,8 +62,8 @@ https://github.com/PatilShreyas/DataStoreExample
 
 [일대다 관계](https://developer.android.com/training/data-storage/room/relationships)
 
-
-
+## 공유할 블로그 / 깃허브
+[skydoves](https://github.com/skydoves)
 
 
 
