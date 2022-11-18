@@ -62,7 +62,8 @@ https://github.com/PatilShreyas/DataStoreExample
 
 [일대다 관계](https://developer.android.com/training/data-storage/room/relationships)
 
-## 공유할 블로그 / 깃허브
+## 공유 블로그 / 깃허브
+
 [skydoves](https://github.com/skydoves)
 
 
