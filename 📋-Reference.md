@@ -32,7 +32,9 @@
 
 ## Coroutine / Flow
 
-[명표님 블로그](https://myungpyo.medium.com/reading-coroutine-official-guide-thoroughly-part-0-20176d431e9d)
+[명표님 블로그](https://myungpyo.medium.com/reading-coroutine-official-guide-thoroughly-part-0-20176d431e9d)  
+
+[안드로이드 이벤트 핸들링 - Debounce, Throttle](https://labs.brandi.co.kr/2021/05/13/leesy5.html)
 
 ## 지문 인식
 
