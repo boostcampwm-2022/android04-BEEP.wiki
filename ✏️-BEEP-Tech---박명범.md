@@ -70,5 +70,160 @@ ASCII 코드를 사용한다. 즉, 숫자+문자 조합 혹은 숫자만 등등 
 
 비교를 해보면 띄어쓰기가 포함되지 않은 바코드와 일치하는 것을 알 수 있다. 우리도 띄어쓰기를 제외한 바코드를 만들고, 숫자를 보여줄 땐 4개씩 끊어서 보여주면 될 듯 하다
 
+### ZXing 을 사용해 바코드 생성하기
+
+안드로이드에서 바코드를 생성하는 가장 쉬운 방법은 [Zxing](https://github.com/zxing/zxing) 라이브러리를 사용하는 것이다.
+
+#### Dependency 추가
+
+```gradle
+implementation 'com.google.zxing:core:3.5.1'
+```
+
+*삡에서는 BuildSrc 를 사용하고 있기 때문에 의존성 추가하는 부분은 위와 조금 달랐지만 프로젝트마다 적절히 추가하면 된다*
+
+#### 바코드 생성
+
+> Zxing 에서는 바코드를 생성한 결과를 Bitmap 으로 넘겨준다.
+
+##### 1. 바코드 크기 지정
+
+```xml
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="width_barcode">300dp</dimen>
+    <dimen name="height_barcode">65dp</dimen>
+</resources>
+```
+
+dimens.xml 파일에 위와 같이 크기를 지정했다.
+
+##### 2. 바코드 생성 코드
+
+1. BitMatrix 객체 생성
+
+```text
+barcodeValue: 바코드로 변환할 값
+BarcodeFormat.CODE_128: 변환할 포맷
+widthPixels, heightPixels: 생성할 크기
+```
+
+```kotlin
+val bitMatrix = Code128Writer().encode(
+    barcodeValue,
+    BarcodeFormat.CODE_128,
+    widthPixels,
+    heightPixels
+)
+```
+
+반환 값인 BitMatrix 는 2차원 배열로 `Code128Writer().encode()` 를 통해 바코드의 정보가 담겨서 넘어온다. 바코드의 정보란 해당 픽셀이 검은 색으로 칠해져야 하는 픽셀인지 아닌지에 대한 정보를 의미한다.
+
+2. 바코드 정보 배열에 저장하기
+
+```text
+IntArray 에 Bitmap 에 칠할 색상 정보를 저장한다.
+이때 2차원 배열이 아닌 1차원 배열을 사용한다
+```
+
+```kotlin
+val pixels = IntArray(bitMatrix.width * bitMatrix.height)
+for (y in 0 until bitMatrix.height) {
+    val offset = y * bitMatrix.width
+    for (x in 0 until bitMatrix.width) {
+        pixels[offset + x] =
+            if (bitMatrix.get(x, y)) barcodeColor else backgroundColor
+    }
+}
+```
+
+width x height 크기의 배열을 만들고, 위에서 만든 bitMatrix 의 정보에 따라서 색깔을 지정한다.
+
+3. 비트맵으로 만들기
+
+```kotlin
+val bitmap = Bitmap.createBitmap(
+    bitMatrix.width,
+    bitMatrix.height,
+    Bitmap.Config.ARGB_8888
+)
+bitmap.setPixels(
+    pixels,
+    0,
+    bitMatrix.width,
+    0,
+    0,
+    bitMatrix.width,
+    bitMatrix.height
+)
+```
+
+bitMatrix 의 width x height 크기의 비트맵을 만들고, 위에서 만든 pixels 를 통해 비트맵을 만들어준다.
+
+#### 바코드 생성 전체 코드
+
+```kotlin
+class BarcodeUtil @Inject constructor(@ApplicationContext val context: Context) {
+    fun displayBitmap(imageView: ImageView, value: String) {
+        val widthPixels = context.resources.getDimensionPixelSize(R.dimen.width_barcode)
+        val heightPixels = context.resources.getDimensionPixelSize(R.dimen.height_barcode)
+
+        imageView.setImageBitmap(
+            createBarcodeBitmap(
+                barcodeValue = value,
+                barcodeColor = context.getColor(R.color.black),
+                backgroundColor = context.getColor(android.R.color.white),
+                widthPixels = widthPixels,
+                heightPixels = heightPixels
+            )
+        )
+    }
+
+    fun createBarcodeBitmap(
+        barcodeValue: String,
+        @ColorInt barcodeColor: Int,
+        @ColorInt backgroundColor: Int,
+        widthPixels: Int,
+        heightPixels: Int
+    ): Bitmap {
+        val bitMatrix = Code128Writer().encode(
+            barcodeValue,
+            BarcodeFormat.CODE_128,
+            widthPixels,
+            heightPixels
+        )
+
+        val pixels = IntArray(bitMatrix.width * bitMatrix.height)
+        for (y in 0 until bitMatrix.height) {
+            val offset = y * bitMatrix.width
+            for (x in 0 until bitMatrix.width) {
+                pixels[offset + x] =
+                    if (bitMatrix.get(x, y)) barcodeColor else backgroundColor
+            }
+        }
+
+        val bitmap = Bitmap.createBitmap(
+            bitMatrix.width,
+            bitMatrix.height,
+            Bitmap.Config.ARGB_8888
+        )
+        bitmap.setPixels(
+            pixels,
+            0,
+            bitMatrix.width,
+            0,
+            0,
+            bitMatrix.width,
+            bitMatrix.height
+        )
+        return bitmap
+    }
+}
+```
+
+Hilt 로 context 를 주입 받아서 사용하기 위해 어노테이션을 붙였고, displayBitmap 메서드의 첫 번째 인자로 ImageView 를 넘기면 해당 ImageView 에 이미지를 달아주는 동작을 하게 된다.
+
+바코드로 만들어진 Bitmap 만을 얻고 싶다면 createBarcodeBitmap 메서드를 사용하면 된다.
+
 </div>
 </details>
