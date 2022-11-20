@@ -78,6 +78,7 @@ M33,31V17c12,10.9 11.1,10 10,10
 ## ItemDecoration
 
 > 특정 뷰에 Offset 이나 특수한 그림을 추가 할 수 있다.
+> ViewHolder의 xml의 margin과 중복 적용된다.
 > 
 
 ```kotlin
