@@ -72,7 +72,7 @@ M33,31V17c12,10.9 11.1,10 10,10
 </details>
 
 <details>
-<summary> 📏 ItemDecorator 를 이용한 아이템 Margin 설정!</summary>
+<summary> 📏 ItemDecorator 를 이용한 아이템 Offset 설정!</summary>
 <div markdown="1">  
 
 ## ItemDecoration
@@ -220,5 +220,58 @@ private fun isLastCol(manager: GridLayoutManager, params: GridLayoutManager.Layo
 ```
 
 ## GridSectionSpaceItemDecoration
+```kotlin
+private fun setUpRecyclerView() {
+    val spanCount = 3
+    binding.rvList.apply {
+        adapter = galleryAdapter
+        layoutManager = GridLayoutManager(context, spanCount).apply {
+            spanSizeLookup = object : GridLayoutManager.SpanSizeLookup() {
+                override fun getSpanSize(position: Int): Int {
+                    return if (galleryAdapter.getItemViewType(position) == GalleryAdapter.TYPE_HEADER) spanCount else 1
+                }
+            }
+        }
+        addItemDecoration(GridSectionSpaceItemDecoration(20.dp, 4.dp, 4.dp, 12.dp, 4.dp, 12.dp))
+    }
+}
+```
+- Header의 SpanSize를 변경
+- addItemDecoration으로 Item의 Offset 설정
+
+```kotlin
+override fun getItemOffsets(
+    outRect: Rect,
+    view: View,
+    parent: RecyclerView,
+    state: RecyclerView.State
+) {
+    // 1. GridManager 인지 확인
+    val manager = parent.layoutManager as? GridLayoutManager ?: return
+    // 2. SpanIndex를 구하기위해 Params 를 가져옴
+    val params = view.layoutParams as? GridLayoutManager.LayoutParams ?: return
+
+    val position = parent.getChildAdapterPosition(view)
+    val itemCount = parent.adapter?.itemCount ?: 0
+
+    // 3. 위치에 따른 Offset 설정
+    outRect.left = if (isFirstCol(params)) start else itemSpace / 2
+    outRect.top = if (isSection(manager, params)) {
+        if (isFirstRow(manager, position)) top else sectionDivider - itemSpace / 2
+    } else {
+        itemSpace / 2
+    }
+    outRect.right = if (isLastCol(manager, params)) end else itemSpace / 2
+    outRect.bottom = if (isLastRow(manager, position, itemCount)) bottom else itemSpace / 2
+}
+```
+
+```kotlin
+private fun isSection(manager: GridLayoutManager, params: GridLayoutManager.LayoutParams): Boolean {
+    return manager.spanCount == params.spanSize
+}
+```
+
+
 </div>
 </details>
