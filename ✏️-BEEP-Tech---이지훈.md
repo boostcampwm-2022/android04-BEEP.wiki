@@ -406,12 +406,12 @@ companion object {
 ```
 
 <img width="478" alt="image" src="https://user-images.githubusercontent.com/53300830/202897622-f8f43ab2-687b-4f9e-b7b6-24a0515af655.png">
-
-> 정상적으로 잘 통과하는 모습이다!
-</div>
-</details>
+정상적으로 잘 통과하는 모습이다!
 
 > 현재는 One to Many만 정리했지만 시간이 된다면 One to One, Many to Many도 정리해볼 예정이다.  
 > 뭔가 Spring때 했던 JPA랑 비슷한 개념들이 있어서 그런지 이해하는데는 수월했다.
+</div>
+</details>
+
 
 
