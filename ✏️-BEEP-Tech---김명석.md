@@ -73,7 +73,8 @@ M33,31V17c12,10.9 11.1,10 10,10
 
 <details>
 <summary> 📏 ItemDecorator 를 이용한 아이템 Margin 설정!</summary>
-<div markdown="1">
+<div markdown="1">  
+
 ## ItemDecoration
 
 > 특정 뷰에 Offset 이나 특수한 그림을 추가 할 수 있다.
