@@ -111,18 +111,18 @@ override fun getItemOffsets(
     parent: RecyclerView,
     state: RecyclerView.State
 ) {
-		// 1. LinearLayout 인지 확인
+    // 1. LinearLayout 인지 확인
     val manager = parent.layoutManager as? LinearLayoutManager ?: return
     val itemCount = parent.adapter?.itemCount ?: 0
 
-		// 2. 아이템이 처음, 끝, 중간인지 판단
+    // 2. 아이템이 처음, 끝, 중간인지 판단
     val position = when (parent.getChildAdapterPosition(view)) {
         0 -> Position.Start
         itemCount - 1 -> Position.End
         else -> Position.Mid
     }
 
-		// 3. RecyclerView 가 orientation 에 따라 Offset을 다르게 설정
+    // 3. RecyclerView 가 orientation 에 따라 Offset을 다르게 설정
     val isVertical = manager.orientation == LinearLayoutManager.VERTICAL
     if (isVertical) {
         calculateVerticalOffsets(outRect, position)
@@ -176,15 +176,15 @@ override fun getItemOffsets(
     parent: RecyclerView,
     state: RecyclerView.State
 ) {
-		// 1. GridManager 인지 확인
+    // 1. GridManager 인지 확인
     val manager = parent.layoutManager as? GridLayoutManager ?: return
-		// 2. SpanIndex를 구하기위해 Params 를 가져옴
+    // 2. SpanIndex를 구하기위해 Params 를 가져옴
     val params = view.layoutParams as? GridLayoutManager.LayoutParams ?: return
 
     val position = parent.getChildAdapterPosition(view)
     val itemCount = parent.adapter?.itemCount ?: 0
 
-		// 3. 위치에 따른 Offset 설정
+    // 3. 위치에 따른 Offset 설정
     outRect.left = if (isFirstCol(params)) start else hSpace / 2
     outRect.top = if (isFirstRow(manager, position)) top else vSpace / 2
     outRect.right = if (isLastCol(manager, params)) end else hSpace / 2
