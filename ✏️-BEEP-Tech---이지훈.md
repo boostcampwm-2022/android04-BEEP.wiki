@@ -249,5 +249,169 @@ private fun longitudeInDifference(latitude: Double, diff: Int): Double {
 </div>
 </details>
 
+<details>
+<summary> 🎓 Room One to Many</summary>
+<div markdown="1">
+
+### 우선 Room 부터 간단하게 요약해보자!
+
+[공식 블로그](https://developer.android.com/training/data-storage/room)  
+
+> AAC Room Library는 안드로이드 앱에서 SQLite 데이터베이스를 쉽고 편라히게 사용할 수 있도록 해주는 라이브러리이다.
+
+### Room Relation 
+
+> One to One / Many to Many / One to Many 가 존재하지만 여기서는 제가 사용한 One to Many 위주로 보겠습니다!
+
+```kotlin
+@Entity(tableName = GIFTICON_TABLE)
+data class GifticonEntity(
+    @PrimaryKey
+    @ColumnInfo(name = "id")
+    val id: String,
+    @ColumnInfo(name = "user_id") val userId: String,
+    @ColumnInfo(name = "name") val name: String,
+    @ColumnInfo(name = "brand") val brand: String,
+    @ColumnInfo(name = "expire_at") val expireAt: Date,
+    @ColumnInfo(name = "barcode") val barcode: String,
+    @ColumnInfo(name = "is_cash_card") val isCashCard: Boolean,
+    @ColumnInfo(name = "balance") val balance: Int,
+    @ColumnInfo(name = "memo") val memo: String,
+    @ColumnInfo(name = "is_used") val isUsed: Boolean
+) {
+    companion object {
+        const val GIFTICON_TABLE = "gifticon_table"
+    }
+}
+```
+
+```kotlin
+@Entity(tableName = SECTION_TABLE)
+data class SectionEntity(
+    @PrimaryKey(autoGenerate = true)
+    @ColumnInfo(name = "section_id")
+    val id: Long = 1,
+    @ColumnInfo(name = "min_x") val minX: String,
+    @ColumnInfo(name = "min_y") val minY: String
+) {
+
+    companion object {
+        const val SECTION_TABLE = "section_table"
+    }
+}
+```
+
+하나의 Section(공간) 에는 Brand(브랜드 위치 정보)를 갖고 있다.  
+- 즉 `Section:Brand = 1:N` 이 성립이 된다!  
+- 그러므로 아래와 같은 One to Many 클래스가 만들어진다.
+
+```kotlin
+data class BrandWithSections(
+    @Embedded val sectionEntity: SectionEntity,
+    @Relation(
+        parentColumn = PARENT_COLUMN_ID,
+        entityColumn = ENTITY_COLUMN_ID
+    )
+    val brands: List<BrandEntity>
+) {
+
+    companion object {
+        private const val PARENT_COLUMN_ID = "section_id"
+        private const val ENTITY_COLUMN_ID = "parent_section_id"
+    }
+}
+```
+
+@Embedded
+- Room에서 obejct를 표현하기 위한 어노테이션이다.
+
+@Relation
+- 부모와 자식 관계를 정의하기 위한 어노테이이다.
+- parentColum에는 부모의 값을, entityColumn에는 자식에서 사용하고 있는 부모의 값을 입력해주면 된다.
+
+### Section과 Brand 관계를 보여주는 Dao
+
+```kotlin
+@Dao
+interface BrandWithSectionDao {
+    @Query("SELECT * FROM section_table WHERE section_id =:sectionId")
+    suspend fun getBrands(sectionId: Long): List<BrandWithSections>
+}
+```
+
+@Transaction
+- Brand와 Section을 갖고오기 위해 Room 에서는 두 개의 쿼리문이 들어간다.
+- 그렇기에 이것을 자동으로 해주기 위해서는 @Transaction 어노테이션을 사용해야만 한다.
+
+### 여기서 생기는 문제
+**Section을 삭제한다고 할 때 해당 Section과 연관된 Brand는 필요 없는 정보가 된다.**
+
+- 즉 Section을 지웠을때 해당 Section_Id에 해당하는 Brand도 지워줘야 한다.
+- 이것을 직접 하나하나 다 지워주는건 되게 귀찮은 일이다.
+
+이것을 해결해주는 방법은 ForeginKey이다!
+
+```kotlin
+@Entity(
+    tableName = BRAND_TABLE,
+    foreignKeys = [
+        ForeignKey(
+            entity = SectionEntity::class,
+            parentColumns = arrayOf("section_id"),
+            childColumns = arrayOf("parent_section_id"),
+            onDelete = ForeignKey.CASCADE
+        )
+    ]
+)
+data class BrandEntity(
+... 생략
+```
+- onDelete 속성에 NO_ACTION, RESETICT, SET_NULL, SET_DEFAUT, CASCADE 값을 적용할 수 있다.
+- 여기서 사용하는 CASCADE는 부모가 삭제되거나 수정이 된다면 자식 또한 삭제 혹은 수정되게 된다.
+
+### 그럼 이걸 테스트 코드로 증명해보자!
+
+```kotlin
+@Test
+@DisplayName("[성공] 룸에서 Section을 지우면 Brand들도 지워진다")
+fun deleteSectionWithBrands() = runTest {
+    // given
+    dao.insertSectionWithBrands(sectionEntity, brandPlaceInfos)
+
+    // when
+    dao.deleteSection(1L)
+    val brands = dao.getBrands(1L)
+
+    // then
+    Truth.assertThat(brands.isEmpty()).isTrue()
+}
+
+companion object {
+    private val sectionEntity = SectionEntity(
+        minX = "100",
+        minY = "200"
+    )
+
+    private val brandPlaceInfos = listOf(
+        BrandPlaceInfo(
+            addressName = "경기도 용인시 기흥구",
+            placeName = "경기도 용인시 기흥구",
+            placeUrl = "https",
+            brand = "스타벅스",
+            x = "210",
+            y = "110"
+        )
+    )
+}
+```
+
+<img width="478" alt="image" src="https://user-images.githubusercontent.com/53300830/202897622-f8f43ab2-687b-4f9e-b7b6-24a0515af655.png">
+
+> 정상적으로 잘 통과하는 모습이다!
+</div>
+</details>
+
+> 현재는 One to Many만 정리했지만 시간이 된다면 One to One, Many to Many도 정리해볼 예정이다.  
+> 뭔가 Spring때 했던 JPA랑 비슷한 개념들이 있어서 그런지 이해하는데는 수월했다.
 
 
