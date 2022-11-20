@@ -253,13 +253,13 @@ private fun longitudeInDifference(latitude: Double, diff: Int): Double {
 <summary> 🎓 Room One to Many</summary>
 <div markdown="1">
 
-### 우선 Room 부터 간단하게 요약해보자!
+### ✍️ 우선 Room 부터 간단하게 요약해보자!
 
 [공식 블로그](https://developer.android.com/training/data-storage/room)  
 
 > AAC Room Library는 안드로이드 앱에서 SQLite 데이터베이스를 쉽고 편라히게 사용할 수 있도록 해주는 라이브러리이다.
 
-### Room Relation 
+### 🤝 Room Relation 
 
 > One to One / Many to Many / One to Many 가 존재하지만 여기서는 제가 사용한 One to Many 위주로 보겠습니다!
 
@@ -329,7 +329,7 @@ data class BrandWithSections(
 - 부모와 자식 관계를 정의하기 위한 어노테이이다.
 - parentColum에는 부모의 값을, entityColumn에는 자식에서 사용하고 있는 부모의 값을 입력해주면 된다.
 
-### Section과 Brand 관계를 보여주는 Dao
+### 📋 Section과 Brand 관계를 보여주는 Dao
 
 ```kotlin
 @Dao
@@ -343,7 +343,7 @@ interface BrandWithSectionDao {
 - Brand와 Section을 갖고오기 위해 Room 에서는 두 개의 쿼리문이 들어간다.
 - 그렇기에 이것을 자동으로 해주기 위해서는 @Transaction 어노테이션을 사용해야만 한다.
 
-### 여기서 생기는 문제
+### ⛔️ 여기서 생기는 문제
 **Section을 삭제한다고 할 때 해당 Section과 연관된 Brand는 필요 없는 정보가 된다.**
 
 - 즉 Section을 지웠을때 해당 Section_Id에 해당하는 Brand도 지워줘야 한다.
@@ -369,7 +369,7 @@ data class BrandEntity(
 - onDelete 속성에 NO_ACTION, RESETICT, SET_NULL, SET_DEFAUT, CASCADE 값을 적용할 수 있다.
 - 여기서 사용하는 CASCADE는 부모가 삭제되거나 수정이 된다면 자식 또한 삭제 혹은 수정되게 된다.
 
-### 그럼 이걸 테스트 코드로 증명해보자!
+### 😀 그럼 이걸 테스트 코드로 증명해보자!
 
 ```kotlin
 @Test
