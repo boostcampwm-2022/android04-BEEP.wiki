@@ -179,7 +179,7 @@ class com.example.mockk_example.Interface$Subclass1
 </details>
 
 <details>
-<summary> 🎓 카카오 검색 결과 캐싱</summary>
+<summary> 🎓 카카오 검색 결과 캐싱 - 1</summary>
 <div markdown="1">
 
 > 어쩌다보니 카카오 검색 결과를 캐싱을 하게 된 사람의 이야기입니다...
