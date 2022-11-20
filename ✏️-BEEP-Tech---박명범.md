@@ -5,10 +5,10 @@
 ## `XML` EditText 의 labelFor 에 대해 알아보자
 
 <details>
-<summary> 🧐 바코드에 대해 알아보자!</summary>
+<summary>🧐 바코드에 대해 알아보자!</summary>
 <div markdown="1">
 
-### 바코드의 종류
+## 바코드의 종류
 
 바코드의 종류는 정말 많다... [이 사이트 참고](https://barcode.tec-it.com/en)
 
@@ -22,7 +22,7 @@
 
 그 중 기프티콘에 사용되는 바코드는 `Code-128` 타입이다. 세계적으로 판매용 상품에 가장 많이 사용되는 타입이기도 하다.
 
-### Code-128
+## Code-128
 
 ASCII 코드를 사용한다. 즉, 숫자+문자 조합 혹은 숫자만 등등 다양한 형태로 사용된다. (ASCII 코드가 128 비트로 돼 있어서 Code-128 이라는 이름이 붙은 듯)
 
@@ -50,7 +50,7 @@ ASCII 코드를 사용한다. 즉, 숫자+문자 조합 혹은 숫자만 등등 
 
 [참고](https://www.keyence.co.kr/ss/products/auto_id/barcode_lecture/basic/code128/)
 
-### 바코드에 띄어쓰기도 포함되나?
+## 바코드에 띄어쓰기도 포함되나?
 
 띄어쓰기도 바코드로 만들 수 있다
 
@@ -70,11 +70,11 @@ ASCII 코드를 사용한다. 즉, 숫자+문자 조합 혹은 숫자만 등등 
 
 비교를 해보면 띄어쓰기가 포함되지 않은 바코드와 일치하는 것을 알 수 있다. 우리도 띄어쓰기를 제외한 바코드를 만들고, 숫자를 보여줄 땐 4개씩 끊어서 보여주면 될 듯 하다
 
-### ZXing 을 사용해 바코드 생성하기
+## ZXing 을 사용해 바코드 생성하기
 
 안드로이드에서 바코드를 생성하는 가장 쉬운 방법은 [Zxing](https://github.com/zxing/zxing) 라이브러리를 사용하는 것이다.
 
-#### Dependency 추가
+### Dependency 추가
 
 ```gradle
 implementation 'com.google.zxing:core:3.5.1'
@@ -82,11 +82,11 @@ implementation 'com.google.zxing:core:3.5.1'
 
 *삡에서는 BuildSrc 를 사용하고 있기 때문에 의존성 추가하는 부분은 위와 조금 달랐지만 프로젝트마다 적절히 추가하면 된다*
 
-#### 바코드 생성
+### 바코드 생성
 
 > Zxing 에서는 바코드를 생성한 결과를 Bitmap 으로 넘겨준다.
 
-##### 1. 바코드 크기 지정
+#### 1. 바코드 크기 지정
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
@@ -98,7 +98,7 @@ implementation 'com.google.zxing:core:3.5.1'
 
 dimens.xml 파일에 위와 같이 크기를 지정했다.
 
-##### 2. 바코드 생성 코드
+#### 2. 바코드 생성 코드
 
 1. BitMatrix 객체 생성
 
@@ -160,7 +160,7 @@ bitmap.setPixels(
 
 bitMatrix 의 width x height 크기의 비트맵을 만들고, 위에서 만든 pixels 를 통해 비트맵을 만들어준다.
 
-#### 바코드 생성 전체 코드
+## 바코드 생성 전체 코드
 
 ```kotlin
 class BarcodeUtil @Inject constructor(@ApplicationContext val context: Context) {
@@ -224,6 +224,24 @@ class BarcodeUtil @Inject constructor(@ApplicationContext val context: Context) 
 Hilt 로 context 를 주입 받아서 사용하기 위해 어노테이션을 붙였고, displayBitmap 메서드의 첫 번째 인자로 ImageView 를 넘기면 해당 ImageView 에 이미지를 달아주는 동작을 하게 된다.
 
 바코드로 만들어진 Bitmap 만을 얻고 싶다면 createBarcodeBitmap 메서드를 사용하면 된다.
+
+</div>
+</details>
+
+<details>
+<summary>잊지 말자 nestedScrollingEnable ...</summary>
+<div markdown="1">
+
+## 사건의 발단
+
+<img src="https://user-images.githubusercontent.com/44221447/202894642-c5f2e677-14f9-4186-b242-db516753818a.gif" width="33%" />
+
+기존 구조에선 `ConstraintLayout > ScrollView > ConstraintLayout > AppBarLayout > Toolbar` 구조로 되어있었다. 그래서 위와 같이 스크롤을 빠르게 올리면 툴바가 띠용 하고 떨어졌다가 붙는 현상이 있었다.
+
+이를 개선하기 위해 다음과 같은 구조로 변경했다
+
+`CoornidatorLyaout > (AppBarLayout > Toolbar), (ScrollView > ConstraintLayout)`
+
 
 </div>
 </details>
