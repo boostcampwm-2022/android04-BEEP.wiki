@@ -70,3 +70,154 @@ M33,31V17c12,10.9 11.1,10 10,10
 
 </div>
 </details>
+
+<details>
+<summary> 📏 ItemDecorator 를 이용한 아이템 Margin 설정!</summary>
+<div markdown="1">
+## ItemDecoration
+
+> 특정 뷰에 Offset 이나 특수한 그림을 추가 할 수 있다.
+> 
+
+```kotlin
+@Override
+public void onDraw(Canvas c) {
+    super.onDraw(c);
+
+    final int count = mItemDecorations.size();
+    for (int i = 0; i < count; i++) {
+        mItemDecorations.get(i).onDraw(c, this, mState);
+    }
+}
+```
+
+- Decoration의 등록순서에 맞춰서 onDraw에서 그려준다
+- RecyclerView에서 제공 받은 canvas를 이용하여 ViewHolder가 그려진 후 위에 그린다
+
+```kotlin
+public void getItemOffsets(@NonNull Rect outRect, @NonNull View view,
+        @NonNull RecyclerView parent, @NonNull State state)
+```
+
+- 각 ViewHolder 마다 margin을 추가 할 수 있다.
+
+## ListSpaceItemDecoration
+
+```kotlin
+override fun getItemOffsets(
+    outRect: Rect,
+    view: View,
+    parent: RecyclerView,
+    state: RecyclerView.State
+) {
+		// 1. LinearLayout 인지 확인
+    val manager = parent.layoutManager as? LinearLayoutManager ?: return
+    val itemCount = parent.adapter?.itemCount ?: 0
+
+		// 2. 아이템이 처음, 끝, 중간인지 판단
+    val position = when (parent.getChildAdapterPosition(view)) {
+        0 -> Position.Start
+        itemCount - 1 -> Position.End
+        else -> Position.Mid
+    }
+
+		// 3. RecyclerView 가 orientation 에 따라 Offset을 다르게 설정
+    val isVertical = manager.orientation == LinearLayoutManager.VERTICAL
+    if (isVertical) {
+        calculateVerticalOffsets(outRect, position)
+    } else {
+        calculateHorizontalOffsets(outRect, position)
+    }
+}
+```
+
+```kotlin
+private fun calculateVerticalOffsets(outRect: Rect, pos: Position) {
+    outRect.left = start
+    outRect.top = when (pos) {
+        Position.Start -> top
+        else -> space / 2
+    }
+    outRect.right = end
+    outRect.bottom = when (pos) {
+        Position.End -> bottom
+        else -> space / 2
+    }
+}
+```
+
+```kotlin
+private fun calculateHorizontalOffsets(outRect: Rect, pos: Position) {
+    outRect.left = when (pos) {
+        Position.Start -> start
+        else -> space / 2
+    }
+    outRect.top = top
+    outRect.right = when (pos) {
+        Position.End -> end
+        else -> space / 2
+    }
+    outRect.bottom = bottom
+}
+```
+
+## GridSpaceItemDecoration
+
+### GridLayoutManager
+
+> 기본적으로 `SpanSize` 는 1이고 `setSpanSizeLookup` 을 이용하여 수정할 수 있다.
+> 
+
+```kotlin
+override fun getItemOffsets(
+    outRect: Rect,
+    view: View,
+    parent: RecyclerView,
+    state: RecyclerView.State
+) {
+		// 1. GridManager 인지 확인
+    val manager = parent.layoutManager as? GridLayoutManager ?: return
+		// 2. SpanIndex를 구하기위해 Params 를 가져옴
+    val params = view.layoutParams as? GridLayoutManager.LayoutParams ?: return
+
+    val position = parent.getChildAdapterPosition(view)
+    val itemCount = parent.adapter?.itemCount ?: 0
+
+		// 3. 위치에 따른 Offset 설정
+    outRect.left = if (isFirstCol(params)) start else hSpace / 2
+    outRect.top = if (isFirstRow(manager, position)) top else vSpace / 2
+    outRect.right = if (isLastCol(manager, params)) end else hSpace / 2
+    outRect.bottom = if (isLastRow(manager, position, itemCount)) bottom else vSpace / 2
+}
+```
+
+```kotlin
+// 해당 Position의 GroupIndex가 처음 아이템의 GroupIndex와 같은지 확인
+private fun isFirstRow(manager: GridLayoutManager, position: Int): Boolean {
+    return getGroupIndex(manager, position) == getGroupIndex(manager, 0)
+}
+
+// 해당 Position의 GroupIndex가 마지막 아이템의 GroupIndex와 같은지 확인
+private fun isLastRow(manager: GridLayoutManager, position: Int, itemCount: Int): Boolean {
+    return getGroupIndex(manager, position) == getGroupIndex(manager, itemCount - 1)
+}
+
+// 해당 포지션의 GroupIndex 를 반환
+private fun getGroupIndex(manager: GridLayoutManager, position: Int): Int {
+    return manager.spanSizeLookup.getSpanGroupIndex(position, manager.spanCount)
+}
+
+// params 의 spanIndex 가 0 인지 확인
+private fun isFirstCol(params: GridLayoutManager.LayoutParams): Boolean {
+    return params.spanIndex == 0
+}
+
+// params 의 spanIndex + spanSize == spanCount 이면 마지막 Colunm
+private fun isLastCol(manager: GridLayoutManager, params: GridLayoutManager.LayoutParams): Boolean {
+    return params.spanIndex + params.spanSize == manager.spanCount
+}
+```
+
+## GridSectionSpaceItemDecoration
+</div>
+</details>
