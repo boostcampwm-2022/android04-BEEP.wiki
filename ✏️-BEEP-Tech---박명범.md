@@ -229,7 +229,7 @@ Hilt 로 context 를 주입 받아서 사용하기 위해 어노테이션을 붙
 </details>
 
 <details>
-<summary>스크롤이 왜 이상하게 동작할</summary>
+<summary>스크롤이 왜 이상하게 동작할까</summary>
 <div markdown="1">
 
 ## 사건의 발단
