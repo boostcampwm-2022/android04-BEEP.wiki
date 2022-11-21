@@ -309,3 +309,39 @@ if (zoom < MAX_ZOOM && cropWidth < width / 2f && cropHeight < height / 2f) {
 
 - 다음주에는 월요일 스프린트 회의에서 작업할 이슈를 미리 등록하고 계획에 맞게 해봐야겠습니다
 - 실제로 걸린 시간도 체크해서 다른 작업의 예상 시간을 정하는데 참고해야겠습니다
+
+## ✅ Daily 11
+
+### 이지훈
+
+- 카카오 서치 결과 9개의 section으로 나눠서 저장
+- 카카오 서치 결과 테스트 코드 추가
+- 하단 기프티콘 ViewPager2로 전환시 근처에 있는 브랜드 추천
+- 네이버 맵에 브랜드 마커 클릭했을때 해당하는 쿠폰들 보여주기
+
+### 김명석
+
+- 기프티콘 추가 화면 구현
+- 갤러리에서 가져온 이미지 자동 파싱
+- CropImageView를 이용하여 이미지 크롭
+- CropImageView의 Clip을 이요한 그림자 처리와 Zoom기능 추가
+
+### 양수진
+
+- 지문 인증 Biometric Compat으로 Migration
+- PIN 암호화하여 DataStore에 저장
+- 설정 관련 작업
+- 앱 초기 실행 시 위치 권한 요청
+
+### 박명범
+
+- DB에서 기프티콘 아이디로 기프티콘 정보를 불러온다.
+- 기프티콘 사용 완료 버튼 동작 구현
+- 기프티콘 공유 버튼 클릭시 기록 남기기
+
+### 금일 스프린트 내용
+
+- 각자 백로그 작성
+- Timber 구현 [공식문서](https://github.com/JakeWharton/timber/issues), [참고 블로그](https://kong-droid.com/29)
+- UIState 구현 내용 공유
+
