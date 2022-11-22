@@ -345,3 +345,39 @@ if (zoom < MAX_ZOOM && cropWidth < width / 2f && cropHeight < height / 2f) {
 - Timber 구현 [공식문서](https://github.com/JakeWharton/timber/issues), [참고 블로그](https://kong-droid.com/29)
 - UIState 구현 내용 공유
 
+## ✅ Daily 12
+
+### 어제의 작업 보고
+
+### 김명석
+
+- 사진 선택 화면 - RecyclerView의 Decoration 관련 수정
+- 사진 편집 화면
+    - 터치범위 정의, 이동, 크기 조절 방식 설명
+    - 이벤트 정의와 활용 방식 설명 (이동, 크기조절, NONE)
+    - 화면 그리기 (섀도우, 엣지, 코너)
+    - 줌 원리 설명 ~행렬 연산..~
+
+### 이지훈
+
+- 도분초 변환 
+    - 초로 변환한 후 계산하고 다시 변환하면 되지 않는가?
+    - ~아~
+- 섹션 별 캐싱과 검색
+- 명범님의 DbResult 와 UIState를 합칠 수 있지 않을까
+- SharedFlow test 할때의 이슈 (Turbin)
+
+### 박명범
+
+- Room에서 기프티콘 가져오기
+- Intent로 기프티콘 키 값을 넣어서 상세화면을 열기
+- 목록, 지도, 알림에서 키를 넘겨주면 그거 띄워준다. 
+- 유효하지 않은 상태도 관측하여 Dialog 출력
+
+### 양수진
+
+- PIN UI 구성
+    - UI 수정합시다
+    - 다음 버튼을 없애고 6자를 쓰면 넘어가게 바꾸죠?
+- PIN을 String으로 관리
+
