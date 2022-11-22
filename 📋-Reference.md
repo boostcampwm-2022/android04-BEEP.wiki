@@ -36,6 +36,8 @@
 
 [안드로이드 이벤트 핸들링 - Debounce, Throttle](https://labs.brandi.co.kr/2021/05/13/leesy5.html)
 
+[StateFlow 에서 안전하게 값을 변경하는 방법: `update`](https://proandroiddev.com/make-sure-to-update-your-stateflow-safely-in-kotlin-9ad023db12ba)
+
 ## 지문 인식
 
 - BioPrompt
