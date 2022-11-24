@@ -42,11 +42,11 @@
 
 ## 지문 인식
 
-- BioPrompt
+### BioPrompt
 
 https://developer.android.com/training/sign-in/biometric-auth?hl=ko
 
-- Fingerprint
+### Fingerprint
 
 https://developer.android.com/reference/android/hardware/fingerprint/FingerprintManager
 
