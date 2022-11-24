@@ -177,7 +177,7 @@ fingerprintManager = FingerprintManagerCompat.from(activity.applicationContext)
             @Nullable CancellationSignal cancel, @NonNull AuthenticationCallback callback,
             @Nullable Handler handler)
 ```
-중요한 
+
 - CryptoObject: 위에서 언급한 CryptoObject를 넣어주면 된다. Compat이 아닌 버전에서는 필수이다. 
 - AuthenticationCallback: 지문 인증 결과에 따른 콜백이다. `FingerprintManagerCompat.AuthenticationCallback` 을 구현해주면 된다. 
 
