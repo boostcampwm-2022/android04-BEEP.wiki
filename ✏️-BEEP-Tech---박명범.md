@@ -514,7 +514,7 @@ repeatOnStarted {
 
 ViewModel 에 failure 라는 변수를 앞서 소개한 방식과 동일한 방식으로 만들고, Activity 에서 collect 를 하면 적절한 UI 로 표시한다. 나는 5초 뒤 자동으로 닫히는 AlertDialog 를 구현해 잘못된 상태임을 알렸다
 
-<img src="https://user-images.githubusercontent.com/44221447/203243157-4e4de540-79e1-480a-bbe4-194b6fe49cec.gif" width="33%" />
+<img src="https://user-images.githubusercontent.com/44221447/203243157-4e4de540-79e1-480a-bbe4-194b6fe49cec.gif" width="33%" />오류 <img src="https://user-images.githubusercontent.com/44221447/203832890-f831c70d-172f-4473-931a-93cfb21d790e.gif" width="33%" />정상
 
 </div>
 </details>
