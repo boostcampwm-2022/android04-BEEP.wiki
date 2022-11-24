@@ -407,3 +407,26 @@ if (zoom < MAX_ZOOM && cropWidth < width / 2f && cropHeight < height / 2f) {
 - 이전 포인트와 현재 포인트를 비교해서 CropRect 이동
 - 끝으로 갔을 때 확대된 사진을 이동시켜줘야 하는데 2배 빠르게 이동
 - 3dp 이하로 사진 모서리에 붙으면 딱 붙는 snap 구현
+
+## ✅ Daily 14
+
+### 양수진
+
+- ProtoDataStore 적용이 kts 여서 실패 -> PreferenceDataStore 로 변경
+- iv 를 PreferenceDataStore 에 저장하면서 Exception 발생 -> 해결
+- Snackbar Animation 적용
+
+### 박명범
+
+- 기존에 Mode 에 따라 화면을 다르게 보여주던 부분을 Fragment를 이용한 페이지 교체로 변경
+- 사용 기록을 reverse 를 이용하여 정렬 순서 변경
+
+### 이지훈
+
+- 검색, Draw 를 번갈아가면서 진행하는 것보다 한번에 다운 받아 그리는게 더 효율적
+- Dark Mode 변경에 따라 Marker 를 다시 그려주지 않던 문제 해결
+
+### 김명석
+
+- ActivePointerId 를 이용 하여 MultiTouch 를 해결
+- 내부 저장소를 이용하여 Crop된 이미지 저장 및 Uri를 setResult로 전달
