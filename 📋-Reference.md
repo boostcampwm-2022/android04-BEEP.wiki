@@ -66,6 +66,8 @@ https://github.com/PatilShreyas/DataStoreExample
 
 [일대다 관계](https://developer.android.com/training/data-storage/room/relationships)
 
+[Room 7 가지 팁](https://medium.com/harrythegreat/%EB%B2%88%EC%97%AD-%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C-room-7%EA%B0%80%EC%A7%80-%EC%9C%A0%EC%9A%A9%ED%95%9C-%ED%8C%81-18252a941e27)
+
 ## 공유 블로그 / 깃허브
 
 > 개인적으로 한국/외국 블로그 보면서 알찬 내용들이 많은 분들을 위주로 적어두고 있습니다
