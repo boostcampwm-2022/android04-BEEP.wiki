@@ -38,6 +38,8 @@
 
 [StateFlow 에서 안전하게 값을 변경하는 방법: `update`](https://proandroiddev.com/make-sure-to-update-your-stateflow-safely-in-kotlin-9ad023db12ba)
 
+[DB 에서 받은 Flow 를 Repository 에서 Result 에 담기](https://hungseong.tistory.com/33)
+
 ## 지문 인식
 
 - BioPrompt
