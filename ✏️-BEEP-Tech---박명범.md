@@ -399,13 +399,6 @@ class GifticonDetailViewModel @Inject constructor(
     private val gifticonId = stateHandle.get<String>(KEY_GIFTICON_ID) ?: error("Gifticon id is null")
     private val gifticonDbResult =
         getGifticonUseCase(gifticonId).stateIn(viewModelScope, SharingStarted.Eagerly, DbResult.Loading)
-
-    val gifticon: StateFlow<Gifticon?> = gifticonDbResult.transform {
-        if (it is DbResult.Success) {
-            emit(it.data)
-            switchMode(if (it.data.isUsed) GifticonDetailMode.USED else GifticonDetailMode.UNUSED)
-        }
-    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
     // ...
 }
 ```
@@ -417,11 +410,109 @@ class GifticonDetailViewModel @Inject constructor(
 Flow 를 StateFlow 로 변환하는 것은 `stateIn` 이라는 것을 사용하면 간편하게 가능하다. 이때 2 가지 방법이 있다.
 
 1. 초기 값과 함께 바로 사용
-2. 초기 값 없이 suspend function 내부에서 사용
+2. 초기 값 없이(scope 만 지정) suspend function 내부에서 사용
 
 기프티콘 상세 화면을 표현하기 위해서는 화면이 생성되자 마자 기프티콘 정보를 호출해야 했고, 바로 멤버 필드로 담아주기 위해서 첫 번째 방법을 선택했다.
 
+초기 값을 설정하는 부분을 보면 SharingStarted 라는 옵션이 보이는데 여기는 3 가지 옵션이 있다
 
+### SharingStarted
+
+1. Eagerly
+  - 첫 번째 구독자가 등장하기 전부터 빠르게 방출한다
+2. Lazily
+  - 첫 번째 구독자가 등장한 순간부터 업스트림으로부터 Flow 가 시작된다
+3. WhileSubscribed
+  - 첫 번째 구독자가 등장한 순간부터 업스트림으로부터 Flow 가 시작된다. 마지막 구독자가 사라지면 기본적으로 즉시 멈추고, 이 시간을 지정할 수도 있다
+
+나는 아까도 말했듯이 화면이 띄워지자 마자 기프티콘 정보를 불러와야 하기 때문에 Eagerly 옵션을 사용했다. 그리고 그 전까지는 null 로 받아왔다.
+
+그 결과 gifticonDbResult 의 타입은 `SharedFlow<DbResult<Gifticon?>>` 이 된다
+
+## `tranform` 으로 DbResult 에서 꺼내기
+
+위에서 받아온 `SharedFlow<DbResult<Gifticon?>>` 는 바로 사용할 수 없다. DbResult 에 성공, 실패 등의 다양한 상태를 담고 있기 때문에 바로 XML 에 바인딩 할 수 없고, 성공 여부를 판단한 후에 넣어줄 수 있게 된다.
+
+그래서 사용한 방법이 바로 `tranform` 을 사용하는 것이다.
+
+tranform 은 Flow 의 확장 함수로 형태를 변환해서 사용할 수 있다.
+
+*GifticonDetailViewModel(Presentaion Layer)*
+
+```kotlin
+@HiltViewModel
+class GifticonDetailViewModel @Inject constructor(
+    stateHandle: SavedStateHandle,
+    getGifticonUseCase: GetGifticonUseCase,
+    // ...
+) : ViewModel() {
+
+    // ...
+    val gifticon: StateFlow<Gifticon?> = gifticonDbResult.transform {
+        if (it is DbResult.Success) {
+            emit(it.data)
+        }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    // ...
+}
+```
+
+여기서는 gifticonDbResult 를 transform 해서 Success 상태일 때만 StateFlow 로 만들도록 했다. 그렇다면 Success 가 아닐 때는 어떻게 동작할까? 바로 null 이 된다. 이유는 간단하다. stateIn 에서 초기 값으로 null 을 줬기 때문이다.
+
+결국 DbResult 를 벗겨내어 `StateFlow<Gifticon?>` 형태를 가지게 되었다. 이 상태에서는 바로 XML 에 바인딩 할 수 있게 된다.
+
+## 마지막! XML 에서 사용해보자
+
+```xml
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+        <variable
+            name="vm"
+            type="com.lighthouse.presentation.ui.detailgifticon.GifticonDetailViewModel" />
+    </data>
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <EditText
+            android:id="@+id/tv_product_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{vm.gifticon.name}"
+            tools:text="딸기마카롱설빙" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>
+```
+
+위와 같이 ViewModel 의 gifticon.name 에 바로 접근하여 데이터를 바인딩 해 줄 수 있게 된다.
+
+## 예외 처리
+
+*GifticonDetailViewModel(Presentaion Layer)*
+
+```kotlin
+val failure = gifticonDbResult.transform {
+    if (it is DbResult.Failure) {
+        emit(it.throwable)
+    }
+}
+```
+
+*GifticonDetailActivity(Presentation Layer)*
+
+```kotlin
+repeatOnStarted {
+    viewModel.failure.collect {
+        showInvalidDialog()
+    }
+}
+```
+
+ViewModel 에 failure 라는 변수를 앞서 소개한 방식과 동일한 방식으로 만들고, Activity 에서 collect 를 하면 적절한 UI 로 표시한다. 나는 5초 뒤 자동으로 닫히는 AlertDialog 를 구현해 잘못된 상태임을 알렸다
 
 </div>
 </details>
