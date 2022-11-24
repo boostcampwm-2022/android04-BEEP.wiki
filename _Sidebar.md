@@ -58,6 +58,7 @@
 - [Day08_Why](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A4%94-Why#day08)
 - [Day09](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-09)
 - [Day10](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-10)
+- [BEEP 2주차.pptx 다운로드](https://docs.google.com/presentation/d/1bMgz6CBPxrg5wVBnjMI04_kU7K-8CL_Z/edit?usp=share_link&ouid=105904119499379332787&rtpof=true&sd=true)
 
 </div>
 
