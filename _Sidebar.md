@@ -73,5 +73,7 @@
 - [Day13](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-13)
 - [Day14](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-14)
 
+- [BEEP 3주차.pptx 다운로드](https://docs.google.com/presentation/d/1sD_YxbTdpUvlNos-_Q9QcvErPG6gPb5d/edit?usp=share_link&ouid=105904119499379332787&rtpof=true&sd=true)
+
 </div>
 </details>
