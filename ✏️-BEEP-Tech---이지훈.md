@@ -257,7 +257,7 @@ private fun longitudeInDifference(latitude: Double, diff: Int): Double {
 
 [공식 블로그](https://developer.android.com/training/data-storage/room)  
 
-> AAC Room Library는 안드로이드 앱에서 SQLite 데이터베이스를 쉽고 편라히게 사용할 수 있도록 해주는 라이브러리이다.
+> AAC Room Library는 안드로이드 앱에서 SQLite 데이터베이스를 쉽고 편리히게 사용할 수 있도록 해주는 라이브러리이다.
 
 ### 🤝 Room Relation 
 
