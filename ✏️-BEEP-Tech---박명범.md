@@ -1,8 +1,6 @@
 > 박명범의 기술 블로그
 
-## `XML` ConstraintLayout - Group 다루기
-
-## `XML` EditText 의 labelFor 에 대해 알아보자
+# 🧐 바코드에 대해 알아보자!
 
 <details>
 <summary>🧐 바코드에 대해 알아보자!</summary>
@@ -228,6 +226,8 @@ Hilt 로 context 를 주입 받아서 사용하기 위해 어노테이션을 붙
 </div>
 </details>
 
+# 🧐 스크롤이 왜 이상하게 동작할까
+
 <details>
 <summary>🧐 스크롤이 왜 이상하게 동작할까</summary>
 <div markdown="1">
@@ -267,6 +267,8 @@ Hilt 로 context 를 주입 받아서 사용하기 위해 어노테이션을 붙
 
 </div>
 </details>
+
+# Room 에서 Flow 로 반환받아서 StateFlow 로 사용하기
 
 <details>
 <summary>Room 에서 Flow 로 반환받아서 StateFlow 로 사용하기</summary>
