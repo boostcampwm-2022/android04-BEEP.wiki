@@ -433,17 +433,17 @@ if (zoom < MAX_ZOOM && cropWidth < width / 2f && cropHeight < height / 2f) {
 
 ## ✅ Daily 15
 
-## 마스터클래스 프로젝트 리뷰
+### 마스터클래스 프로젝트 리뷰
 
-### Why 부분 잘 보일 수 있게 변경
+#### Why 부분 잘 보일 수 있게 변경
 
 - 토글 부분 안에 말고 밖에 보이게 하자. 이건 우리의 강점이다.
 - Readme 안에 기술 스택 적는 공간도 괜찮아보임
 
-### 칸반보드
+#### 칸반보드
 > 잘 쓰고 있다고 칭찬 받았다!~
 
-### CustomError
+#### CustomError
 
 - BeepError로 바꾸기
 - EmptyResults 는 Exception이 맞을까? UI레이어 에서만 바꾸는게 옳지 않을까?
