@@ -513,3 +513,24 @@ if (zoom < MAX_ZOOM && cropWidth < width / 2f && cropHeight < height / 2f) {
 
 - 개발 속도를 더 내야함
 - 새롭고 낯선 내용을 익히기 위해 더 노력해야 함
+
+## ✅ Daily 11
+
+### 김명석
+
+- SharedFlow -> EventFlow (직접 만든 Flow 에어비엔비)
+- UiText용 클래스 생성
+
+### 이지훈
+
+- 메인뷰 레이아웃 및 룸에서 갖고 오기
+
+### 박명범
+
+- 금액 입력 받는 EditText 커스텀 뷰 구현
+- 금액에서 3글자마다 쉼표 추가
+
+### 양수진
+
+- 핀 세팅 하는 부분 각각의 행동을 나눠서 재활용한 View 구현
+- UsePreferencesRepository 에 핀 관련 설정 정보가 전부 들어가있기에 Hilt로 주입을 받고 사용을 한다.
