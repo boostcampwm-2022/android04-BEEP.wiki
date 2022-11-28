@@ -21,4 +21,9 @@
 
 > 대부분 Query문의 네이밍을 따라가면 될거 같습니다 👍 
 
+### 레이어간의 데이터 변경
+
+- presentation으로 이동 -> model.toPresentation
+- domain으로 이동 -> model.toDomain()
+- data으로 이동 -> model.toData()
 
