@@ -77,3 +77,12 @@
 
 </div>
 </details>
+
+<details>
+<summary>week 3</summary>
+<div markdown="1">
+
+- [Day16]()
+
+</div>
+</details>
