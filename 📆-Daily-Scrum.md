@@ -534,3 +534,5 @@ if (zoom < MAX_ZOOM && cropWidth < width / 2f && cropHeight < height / 2f) {
 
 - 핀 세팅 하는 부분 각각의 행동을 나눠서 재활용한 View 구현
 - UsePreferencesRepository 에 핀 관련 설정 정보가 전부 들어가있기에 Hilt로 주입을 받고 사용을 한다.
+
+![image](https://user-images.githubusercontent.com/53300830/204177586-3cf45e92-158a-45ff-8355-844abf89825f.png)
