@@ -514,7 +514,7 @@ if (zoom < MAX_ZOOM && cropWidth < width / 2f && cropHeight < height / 2f) {
 - 개발 속도를 더 내야함
 - 새롭고 낯선 내용을 익히기 위해 더 노력해야 함
 
-## ✅ Daily 11
+## ✅ Daily 16
 
 ### 김명석
 
