@@ -415,3 +415,609 @@ val biometricAvailable = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
 
 </div>
 </details>
+
+
+<details>
+<summary>🕵️‍♀️ 양탐정의 viewModelScope.launch 살인사건 수사일지</summary>
+<div markdown="1">
+
+## 🕵️‍♀️ 양탐정의 viewModelScope.launch 살인사건 수사일지
+
+### 사건 개요
+
+PIN 인증을 하는 PinDialog. 첫번째 인증 이후에 인증 완료가 되지 않는 현상 발생
+
+https://user-images.githubusercontent.com/69582122/204814435-5bd3871c-1f3e-4f38-960c-1301bd7cfd3b.mp4
+
+6번째 핀이 입력되면 `gotoNextStep()` 이 호출됨
+`gotoNextStep()`은 호출 되는데 그 속 viewModelScope가 launch가 안 됨
+
+
+
+```kotlin
+override fun goNextStep() {
+    viewModelScope.launch {
+        if (getCorrespondWithPinUseCase(pinString.value)) {
+            _pinMode.value = PinSettingType.COMPLETE
+        } else {
+            _pinMode.value = PinSettingType.WRONG
+        }
+        delay(1000L)
+        _pinString.value = ""
+        _pinMode.value = PinSettingType.CONFIRM
+    }
+}
+```
+
+아래와 같이 로그를 찍어보았다.
+
+**`viewModelScope.launch` 이 숨진 채 발견되었다.**
+
+
+```kotlin
+override fun goNextStep() {
+    Timber.tag("WHY").d("PinDialogViewModel: goNextStep 호출 ${pinString.value} ${pinMode.value}")
+    Timber.tag("WHY").d("PinDialogViewModel: viewModelScope.launch{} ${viewModelScope.launch{}}")
+    viewModelScope.launch {
+        Timber.tag("WHY").d("PinDialogViewModel: 여기")
+        if (getCorrespondWithPinUseCase(pinString.value)) {
+            _pinMode.value = PinSettingType.COMPLETE
+        } else {
+            _pinMode.value = PinSettingType.WRONG
+        }
+        delay(1000L)
+        _pinString.value = ""
+        _pinMode.value = PinSettingType.CONFIRM
+    }
+}
+```
+![생명주기](https://user-images.githubusercontent.com/69582122/204814567-83e72516-20f8-43e3-b6f9-79dbb85a3bd4.png)
+
+
+주목할 점이 두가지 있다
+
+- 같은 ViewModel 객체이다
+- 처음 job은 Completed, 나중 job은 Canceled
+
+### 일단 문제의 시발점인 ViewModel.viewModelScope부터
+
+```kotlin 
+
+private const val JOB_KEY = "androidx.lifecycle.ViewModelCoroutineScope.JOB_KEY"
+
+public val ViewModel.viewModelScope: CoroutineScope
+    get() {
+        val scope: CoroutineScope? = this.getTag(JOB_KEY)
+        if (scope != null) {
+            return scope
+        }
+        return setTagIfAbsent(
+            JOB_KEY,
+            CloseableCoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        )
+    }
+
+internal class CloseableCoroutineScope(context: CoroutineContext) : Closeable, CoroutineScope {
+    override val coroutineContext: CoroutineContext = context
+
+    override fun close() {
+        coroutineContext.cancel()
+    }
+}
+```
+
+🕵️‍♀️ **양탐정의 코멘트**
+- JOB_KEY 로 CoroutineScope 을 찾아온다. 아마 getTag 안에는 JOB_KEY로 CoroutineScope를 찾아오는 코드가 있겠지.
+- CoroutineScope가 존재하지 않으면 setTagIfAbsent가 실행되는군. 없으니까 CoroutineScope를 만들고, JOB_KEY로 저장하는 코드가 있겠지
+
+
+**검증**
+
+> getTag 안에는 JOB_KEY로 CoroutineScope를 찾아오는 코드가 있겠지.
+
+```java
+<T> T getTag(String key) {
+    if (mBagOfTags == null) {
+        return null;
+    }
+    synchronized (mBagOfTags) {
+        return (T) mBagOfTags.get(key);
+    }
+}
+```
+
+> setTagIfAbsent가 실행되는군. 없으니까 CoroutineScope를 만들고, JOB_KEY로 저장하는 코드가 있겠지
+```java
+<T> T setTagIfAbsent(String key, T newValue) {
+    T previous;
+    synchronized (mBagOfTags) {
+        previous = (T) mBagOfTags.get(key);
+        if (previous == null) {
+            mBagOfTags.put(key, newValue);
+        }
+    }
+    T result = previous == null ? newValue : previous;
+    if (mCleared) {
+        // It is possible that we'll call close() multiple times on the same object, but
+        // Closeable interface requires close method to be idempotent:
+        // "if the stream is already closed then invoking this method has no effect." (c)
+        closeWithRuntimeException(result);
+    }
+    return result;
+}
+
+```
+
+🔍 viewModelScope 생성 시 mBagOfTags 에 CloseableCoroutineScope 를 저장하고 return 해주고 있다.
+
+🕵️‍♀️ **양탐정의 물음표**
+
+mBagOfTags 말이야.. 일단 CloseableCoroutineScope 은 저장되고 있는 것은 확인했어.
+CloseableCoroutineScope 저장하는 건 아니니까 Object 형 인거겠지? 다른 값으로 뭐가 또 들어갈까?
+
+
+
+### ViewModel이 clear될 땐 무슨 일이 벌어지는가?
+
+🕵️‍♀️ **양탐정의 사건 추적**
+
+ViewModel이 clear 된 이후에 문제가 발생하니까 이젠 clear를 뜯어봐야겠어
+
+
+clear 
+
+```java
+@MainThread
+final void clear() {
+    mCleared = true;
+    // Since clear() is final, this method is still called on mock objects
+    // and in those cases, mBagOfTags is null. It'll always be empty though
+    // because setTagIfAbsent and getTag are not final so we can skip
+    // clearing it
+    if (mBagOfTags != null) {
+        synchronized (mBagOfTags) {
+            for (Object value : mBagOfTags.values()) {
+                // see comment for the similar call in setTagIfAbsent
+                closeWithRuntimeException(value);
+            }
+        }
+    }
+    // We need the same null check here
+    if (mCloseables != null) {
+        synchronized (mCloseables) {
+            for (Closeable closeable : mCloseables) {
+                closeWithRuntimeException(closeable);
+            }
+        }
+    }
+    onCleared();
+}
+
+```
+
+🕵️‍♀️ **양탐정의 코멘트**
+- mCleared 는 이 ViewModel이 clear 되었다는 flag같아. setTagIfAbsent 에서도 사용하고 있었어. 
+- mBagOfTags 를 for로 순회하고 있어! closeWithRuntimeException 의 동작을 살펴볼 필요가 있겠어.
+- mCloseables 는 또 뭐지? 처음 보는 녀석인데?... 는 ViewModel의 필드에 있던 녀석이다 
+    - `private final Set<Closeable> mCloseables = new LinkedHashSet<>();` 
+    - 일단 뭔지 잘 모르겠으니 넘기자
+
+**검증**
+
+> closeWithRuntimeException 의 동작을 살펴볼 필요가 있겠어.
+
+```java
+private static void closeWithRuntimeException(Object obj) {
+    if (obj instanceof Closeable) {
+        try {
+            ((Closeable) obj).close();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+    }
+}
+```
+
+🔍 예상대로 뭔가 `close` 하고 있어!! 이 `close`는 `Closeable`의 것이야. 
+
+
+```java
+public interface Closeable extends AutoCloseable {
+    public void close() throws IOException;
+}
+```
+
+🕵️‍♀️ *"... 우리 어디서 본 적 없니?"*
+
+```kotlin 
+
+private const val JOB_KEY = "androidx.lifecycle.ViewModelCoroutineScope.JOB_KEY"
+
+public val ViewModel.viewModelScope: CoroutineScope
+    get() {
+        val scope: CoroutineScope? = this.getTag(JOB_KEY)
+        if (scope != null) {
+            return scope
+        }
+        return setTagIfAbsent(
+            JOB_KEY,
+            CloseableCoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+        )
+    }
+
+internal class CloseableCoroutineScope(context: CoroutineContext) : Closeable, CoroutineScope {
+    override val coroutineContext: CoroutineContext = context
+
+    override fun close() {
+        coroutineContext.cancel()
+    }
+}
+```
+
+🕵️‍♀️ **양탐정의 코멘트**
+- CloseableCoroutineScope 은 Closeable를 구현하고 있고, close에서는 `coroutineContext.cancel()`를 호출하고 있어!
+- `coroutineContext.cancel()`를 확인하니 `Job`을 cancel하고 있는 것을 확인했어!
+
+```
+public fun CoroutineContext.cancel(cause: CancellationException? = null) {
+    this[Job]?.cancel(cause)
+}
+```
+
+🕵️‍♀️ 이제 다시 ViewModel의 clear로 돌아가보자.
+
+```java
+@MainThread
+final void clear() {
+    mCleared = true;
+    // Since clear() is final, this method is still called on mock objects
+    // and in those cases, mBagOfTags is null. It'll always be empty though
+    // because setTagIfAbsent and getTag are not final so we can skip
+    // clearing it
+    if (mBagOfTags != null) {
+        synchronized (mBagOfTags) {
+            for (Object value : mBagOfTags.values()) {
+                // see comment for the similar call in setTagIfAbsent
+                closeWithRuntimeException(value);
+            }
+        }
+    }
+    // We need the same null check here
+    if (mCloseables != null) {
+        synchronized (mCloseables) {
+            for (Closeable closeable : mCloseables) {
+                closeWithRuntimeException(closeable);
+            }
+        }
+    }
+    onCleared();
+}
+```
+
+💡 clear이 실행되면 ViewModel이 가지고 있는 CloseableCoroutineScope를 close 하고 난 뒤 onCleared()를 호출하고 있다!
+
+
+### 중간 정리
+
+
+![생명주기](https://user-images.githubusercontent.com/69582122/204814686-542a21da-b1e1-4de6-bddd-f7eeaee48ff5.png)
+
+
+1. 처음으로 `ViewModel.viewModelScope`에 접근한 순간 `ViewModel` 속 `mBagOfTags`에 `CloseableCoroutineScope`인 `viewModelScope`가 등록된다. 
+2. 첫 인증 후 `Dialog(Fragment)`가 Destroy 되면서 `ViewModel`도 `clear`된다.
+3. `clear`하여 `viewModelScope`가 `cancel` 되었다.
+4. 우리가 다시 만난 `ViewModel` 속 `viewModelScope`는... 이미 Cancel 되어 차갑게 식어 있었다.... 
+
+🕵️‍♀️ **양탐정의 의문**
+
+*다시 ViewModel을 꺼내올 때, 어떻게 꺼내지길래 똑같은 ViewModel이 그대로 돌아오는거지?*
+
+*사건은 다른 국면을 맞이하게 되는데...*
+
+### ViewModel은 onCleared가 호출되고 나서 어떻게 다시 돌아오는가?
+
+ViewModel을 아래와 같이 가져오고 있다. 
+
+```kotlin
+class PinDialog(private val authCallback: AuthCallback) : BottomSheetDialogFragment(R.layout.fragment_pin) {
+
+    private val binding: FragmentPinBinding by viewBindings()
+    private val viewModel: PinDialogViewModel by viewModels()
+```
+
+```kotlin
+@MainThread
+public inline fun <reified VM : ViewModel> Fragment.viewModels(
+    noinline ownerProducer: () -> ViewModelStoreOwner = { this },
+    noinline extrasProducer: (() -> CreationExtras)? = null,
+    noinline factoryProducer: (() -> Factory)? = null
+): Lazy<VM> {
+    val owner by lazy(LazyThreadSafetyMode.NONE) { ownerProducer() }
+    return createViewModelLazy(
+        VM::class,
+        { owner.viewModelStore },
+        {
+            extrasProducer?.invoke()
+            ?: (owner as? HasDefaultViewModelProviderFactory)?.defaultViewModelCreationExtras
+            ?: CreationExtras.Empty
+        },
+        factoryProducer ?: {
+            (owner as? HasDefaultViewModelProviderFactory)?.defaultViewModelProviderFactory
+                ?: defaultViewModelProviderFactory
+        })
+}
+...
+```
+🕵️‍♀️ **양탐정의 코멘트**
+
+😨 조금 난해하네... 천천히 뜯어보자
+- 최종적으로 return 되는 값은 `createViewModelLazy()`의 return 값이야.. 내 눈은 속일 수 없어
+- owner 는 ViewModelStoreOwner 이다. 
+- `owner.viewModelStore` 로 `ViewModelStore`을 가져오고 있어. ViewModelStore의 내부를 확인해야할 필요가 있겠군.
+- 일단  `createViewModelLazy()`를 살피는게 우선이겠군. 
+
+```kotlin
+@MainThread
+public fun <VM : ViewModel> Fragment.createViewModelLazy(
+    viewModelClass: KClass<VM>,
+    storeProducer: () -> ViewModelStore,
+    extrasProducer: () -> CreationExtras = { defaultViewModelCreationExtras },
+    factoryProducer: (() -> Factory)? = null
+
+): Lazy<VM> {
+    val factoryPromise = factoryProducer ?: {
+        defaultViewModelProviderFactory
+    }
+    return ViewModelLazy(viewModelClass, storeProducer, factoryPromise, extrasProducer)
+}
+```
+
+- 이러쿵 저러쿵해서 결론은 `ViewModelLazy`라는 객체를 반환하는군.
+
+```kotlin
+public class ViewModelLazy<VM : ViewModel> @JvmOverloads constructor(
+    private val viewModelClass: KClass<VM>,
+    private val storeProducer: () -> ViewModelStore,
+    private val factoryProducer: () -> ViewModelProvider.Factory,
+    private val extrasProducer: () -> CreationExtras = { CreationExtras.Empty }
+) : Lazy<VM> {
+    private var cached: VM? = null
+
+    override val value: VM
+        get() {
+            val viewModel = cached
+            return if (viewModel == null) {
+                val factory = factoryProducer()
+                val store = storeProducer()
+                ViewModelProvider(
+                    store,
+                    factory,
+                    extrasProducer()
+                ).get(viewModelClass.java).also {
+                    cached = it
+                }
+            } else {
+                viewModel
+            }
+        }
+
+    override fun isInitialized(): Boolean = cached != null
+}
+```
+- `cached`에 캐싱이 되어 있으면 그 ViewModel를 return 하는군.
+- 캐싱이 되어 있지 않으면 `ViewModelProvider`에게서 ViewModel을 가져오고 캐싱을 하는군.
+
+🕵️‍♀️ **양탐정의 추측**
+
+두 가지 가정을 할 수 있겠어.
+
+첫번째 가정은 다시 만난 ViewModel은 cached에 캐싱 되어 있던 녀석이었던 거야. 하지만 ViewModelLazy라는 객체가 계속 유지되고 있었다는 전제가 필요해. 
+두번째 가정은 ViewModelProvider 내에서 어찌저찌 ViewModel을 잘 가지고 있다가 돌려준거야. 자세한 내막은 잘 모르겠지만.. 
+
+➡ 일단 ViewModelProvider.get을 둘러보자
+
+```kotlin
+    @MainThread
+    public open operator fun <T : ViewModel> get(modelClass: Class<T>): T {
+        val canonicalName = modelClass.canonicalName
+            ?: throw IllegalArgumentException("Local and anonymous classes can not be ViewModels")
+        return get("$DEFAULT_KEY:$canonicalName", modelClass)
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    @MainThread
+    public open operator fun <T : ViewModel> get(key: String, modelClass: Class<T>): T {
+        val viewModel = store[key]
+        if (modelClass.isInstance(viewModel)) {
+            (factory as? OnRequeryFactory)?.onRequery(viewModel)
+            return viewModel as T
+        } else {
+            @Suppress("ControlFlowWithEmptyBody")
+            if (viewModel != null) {
+                // TODO: log a warning.
+            }
+        }
+        val extras = MutableCreationExtras(defaultCreationExtras)
+        extras[VIEW_MODEL_KEY] = key
+        // AGP has some desugaring issues associated with compileOnly dependencies so we need to
+        // fall back to the other create method to keep from crashing.
+        return try {
+            factory.create(modelClass, extras)
+        } catch (e: AbstractMethodError) {
+            factory.create(modelClass)
+        }.also { store.put(key, it) }
+    }
+```
+
+🕵️‍♀️ **양탐정의 코멘트**
+- get 하려는 클래스의 이름으로 객체를 찾고 있어.
+- store은 ViewModelStore이야. ViewModelStore 에서 key인 클래스의 이름으로 찾아오고 있어.
+- 복잡한 사정은 모르겠지만 주석을 읽어보니 
+> Returns an existing ViewModel or creates a new one in the scope (usually, a fragment or an activity), associated with this ViewModelProvider.
+- 스코프에 존재하는 ViewModel을 가져오거나 새로 만들고 있다.
+    - 존재하는 경우에는 ViewModelStore에서 가져온다
+    - 존재하지 않는 경우에는 `Factory`를 통해 생성한다. 
+        - `public fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T =
+            create(modelClass)` 
+
+
+```java
+public class ViewModelStore {
+
+    private final HashMap<String, ViewModel> mMap = new HashMap<>();
+
+    final void put(String key, ViewModel viewModel) {
+        ViewModel oldViewModel = mMap.put(key, viewModel);
+        if (oldViewModel != null) {
+            oldViewModel.onCleared();
+        }
+    }
+
+    final ViewModel get(String key) {
+        return mMap.get(key);
+    }
+
+    Set<String> keys() {
+        return new HashSet<>(mMap.keySet());
+    }
+
+    /**
+     *  Clears internal storage and notifies ViewModels that they are no longer used.
+     */
+    public final void clear() {
+        for (ViewModel vm : mMap.values()) {
+            vm.clear();
+        }
+        mMap.clear();
+    }
+}
+```
+
+🕵️‍♀️ **양탐정의 추측**
+- ViewModelStore 가 유지되는 기간을 알기만 하면.. 의문은 풀린다! 
+- ViewModelStore는.. 누가 갖고 있지?
+
+
+### ViewModelStore의 소유주와 알리바이를 찾아서
+
+ViewModelStore는 ViewModelStoreOwner가 가지고 있다. (직관적이네)
+
+```java
+/**
+ * A scope that owns {@link ViewModelStore}.
+ * <p>
+ * A responsibility of an implementation of this interface is to retain owned ViewModelStore
+ * during the configuration changes and call {@link ViewModelStore#clear()}, when this scope is
+ * going to be destroyed.
+ *
+ * @see ViewTreeViewModelStoreOwner
+ */
+@SuppressWarnings("WeakerAccess")
+public interface ViewModelStoreOwner {
+    /**
+     * Returns owned {@link ViewModelStore}
+     *
+     * @return a {@code ViewModelStore}
+     */
+    @NonNull
+    ViewModelStore getViewModelStore();
+}
+
+```
+
+🕵️‍♀️ **양탐정의 추리**
+
+- ViewModelStoreOwner를 구현하는 녀석의 생명주기가 곧 ViewModelStoreOwner의 생명주기다!! 
+- 수상한 녀석들이 잔뜩 있다. `ComponentActivity`, `Fragment`... 
+
+![ViewModelStoreOwner](https://user-images.githubusercontent.com/69582122/204814784-0d298ec4-450e-4146-94ce-a7c0336acf05.png)
+
+
+```java
+public class ComponentActivity extends androidx.core.app.ComponentActivity implements
+        ...,
+        ...,
+        ViewModelStoreOwner,
+        ...,
+        ...,
+        ...,
+        ...,
+        ...,
+        ...,
+        ...,
+        ...,
+        ...,
+        ...,
+        ..., {
+
+    @NonNull
+    @Override
+    public ViewModelStore getViewModelStore() {
+        if (getApplication() == null) {
+            throw new IllegalStateException("Your activity is not yet attached to the "
+                    + "Application instance. You can't request ViewModel before onCreate call.");
+        }
+        ensureViewModelStore();
+        return mViewModelStore;
+    }
+```
+
+🕵️‍♀️ *이제 거의 다 왔다! ....................... 어?!*
+
+```kotlin
+@AndroidEntryPoint
+class PinDialog(private val authCallback: AuthCallback) : BottomSheetDialogFragment(R.layout.fragment_pin) {
+
+    private val binding: FragmentPinBinding by viewBindings()
+    private val viewModel: PinDialogViewModel by viewModels()
+```
+
+- 지금까지의 추리에 따르면 PinDialogViewModel가 viewModels가 아니라 activityViewModels로 activity에 귀속되어 있는 것으로 의심되었는데....  Fragment의 생명주기에 따른다?! 
+- 그러면 이 PinDialog 라는 Fragment가 생성될때마다 새로운 viewModel이 생겨야 하는데... 왜.. 이러지..?
+
+
+### 범인은 바로... 나?!!!
+
+🕵️‍♀️ *기억을 되짚어보니.. 먼 옛날.. 쓴 코드가 생각나...*
+
+```kotlin
+    private fun authPin(supportFragmentManager: FragmentManager, authCallback: AuthCallback) {
+        if (::pinDialog.isInitialized.not()) {
+            pinDialog = PinDialog(authCallback)
+        }
+        pinDialog.show(supportFragmentManager, PIN_TAG)
+    }
+```
+
+🕵️‍♀️ *Fragment를 하나 생성해서 재활용하고 있었네....*
+
+➡ Fragment의 생명주기에 따른 ViewModelStore에 PinViewModel이 존재하고... 
+
+➡ 같은 Fragment이니까.. 당연히 같은 ViewModel을 가져온 채로 살아 있다가...
+
+➡ Fragment 가 Detach 될 때 ViewModel은 clear가 되고, viewModelScope는 cancel 되었다.
+
+➡ 다시 꺼내서 viewModelScope를 애타게 불러봐도 이미 싸늘한 cancel 상태였다. 
+
+➡ 그래서 viewModelScope.launch 속 코드는 실행되지 않았다! 
+
+### 다시 일상생활로 돌아가다
+
+```kotlin
+    private fun authPin(supportFragmentManager: FragmentManager, authCallback: AuthCallback) {
+       PinDialog(authCallback).show(supportFragmentManager, PIN_TAG)
+    }
+```
+
+호출할 때마다 새로운 Dialog를 만들어 주는 것으로 해당 문제를 해결했다. 근본적인 문제는...
+https://developer.android.com/topic/libraries/architecture/viewmodel
+
+재사용 가능한 UI 구성요소의 홀더로 ViewModel을 사용하지 말라는 문구가 공식문서에 떡하니 있었다.
+**하나에!** *문서를!* **둘에!** *잘읽자!* ***악!!***
+
+
+
+
+</div>
+</details>
+
