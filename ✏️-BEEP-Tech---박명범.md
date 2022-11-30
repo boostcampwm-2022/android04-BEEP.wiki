@@ -520,3 +520,12 @@ ViewModel 에 failure 라는 변수를 앞서 소개한 방식과 동일한 방�
 
 </div>
 </details>
+
+# 🧐 `Compose` 컴포즈에서 상태를 관리하는 법
+
+<details>
+<summary>내용 보기</summary>
+<div markdown="1">
+
+</div>
+</details>
