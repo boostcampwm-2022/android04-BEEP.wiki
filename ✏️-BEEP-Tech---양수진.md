@@ -471,6 +471,7 @@ override fun goNextStep() {
     }
 }
 ```
+
 ![생명주기](https://user-images.githubusercontent.com/69582122/204814567-83e72516-20f8-43e3-b6f9-79dbb85a3bd4.png)
 
 
@@ -478,6 +479,8 @@ override fun goNextStep() {
 
 - 같은 ViewModel 객체이다
 - 처음 job은 Completed, 나중 job은 Canceled
+
+---
 
 ### 일단 문제의 시발점인 ViewModel.viewModelScope부터
 
@@ -563,8 +566,6 @@ CloseableCoroutineScope 저장하는 건 아니니까 Object 형 인거겠지? �
 
 ViewModel이 clear 된 이후에 문제가 발생하니까 이젠 clear를 뜯어봐야겠어
 
-
-clear 
 
 ```java
 @MainThread
