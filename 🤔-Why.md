@@ -288,3 +288,6 @@ Data 레이어에서 가져와야 하는데 파일의 유무를 확인하기 위
 바텀시트 다이얼로그를 `show()` 하게 되면 아무리 객체를 가지고 있다 하더라도 정상적으로 프래그먼트의 생명주기를 타게된다. 즉, 다이얼로그를 닫으면서 `onDestroy` 가 되고, 이 과정에서 ViewModel 도 `onCleared` 가 호출된다.
 
 그리고 다이얼로그를 다시 `show()` 하면 똑같은 생명주기를 탄다. 하지만 이때 ViewModel 은 `init` 이 되지 않는다.
+
+![image](https://user-images.githubusercontent.com/44221447/204743238-592491da-beb2-405e-8c03-305c195ef2fd.png)
+
