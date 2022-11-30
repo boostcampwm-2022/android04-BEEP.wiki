@@ -576,6 +576,7 @@ if (zoom < MAX_ZOOM && cropWidth < width / 2f && cropHeight < height / 2f) {
 
 - 카카오 기프티콘 파싱 성공적
 - openCV 사용 안 하고 사진 부분과 정보 부분을 잘라서 파싱
+- 사진으로 추가, 직접 추가를 자연스럽게 진입하기 위해 당근마켓처럼 FAB 확장하는 방식 생각
 
 ### 이지훈
 
