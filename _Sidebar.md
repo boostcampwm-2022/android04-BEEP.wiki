@@ -107,6 +107,7 @@
 - [Day16](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-16)
 - [Day17](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-17)
 - [Day18](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-18)
+- [Day19](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-19)
 
 </div>
 </details>
