@@ -1022,3 +1022,7 @@ https://developer.android.com/topic/libraries/architecture/viewmodel
 </div>
 </details>
 
+### 작성 예정
+- Chiper와 KeyStore
+- WorkManager
+- Preference DataStore를 사용하게 된 이유... (짧음)
