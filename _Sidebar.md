@@ -19,6 +19,7 @@
 
 - [벡터 이미지를 편집해보자!](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EA%B9%80%EB%AA%85%EC%84%9D#%EB%B2%A1%ED%84%B0-%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%A5%BC-%ED%8E%B8%EC%A7%91%ED%95%B4%EB%B3%B4%EC%9E%90)
 - [ItemDecorator 를 이용한 아이템 Offset 설정!](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EA%B9%80%EB%AA%85%EC%84%9D#%EB%B2%A1%ED%84%B0-%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%A5%BC-%ED%8E%B8%EC%A7%91%ED%95%B4%EB%B3%B4%EC%9E%90)
+- [String Resource ViewModel 에서 시원하게 써보자](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-String-Resource-ViewModel-%EC%97%90%EC%84%9C-%EC%8B%9C%EC%9B%90%ED%95%98%EA%B2%8C-%EC%8D%A8%EB%B3%B4%EC%9E%90)
 
 ### 이지훈
 
