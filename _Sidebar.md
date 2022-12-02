@@ -1,3 +1,32 @@
+## ✍️ BEEP Tech Blog
+
+### [우리가 왜 이런 선택을 했을까?](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A4%94-Why)
+
+### 박명범
+
+- [바코드에 대해 알아보자!](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EB%B0%95%EB%AA%85%EB%B2%94#-%EB%B0%94%EC%BD%94%EB%93%9C%EC%97%90-%EB%8C%80%ED%95%B4-%EC%95%8C%EC%95%84%EB%B3%B4%EC%9E%90)
+- [스크롤이 왜 이상하게 동작할까](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EB%B0%95%EB%AA%85%EB%B2%94#-%EC%8A%A4%ED%81%AC%EB%A1%A4%EC%9D%B4-%EC%99%9C-%EC%9D%B4%EC%83%81%ED%95%98%EA%B2%8C-%EB%8F%99%EC%9E%91%ED%95%A0%EA%B9%8C)
+- [Room 에서 Flow 로 반환받아서 StateFlow 로 사용하기](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EB%B0%95%EB%AA%85%EB%B2%94#room-%EC%97%90%EC%84%9C-flow-%EB%A1%9C-%EB%B0%98%ED%99%98%EB%B0%9B%EC%95%84%EC%84%9C-stateflow-%EB%A1%9C-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
+- [Jetpack Compose에서 상태를 관리하는 법](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EB%B0%95%EB%AA%85%EB%B2%94#room-%EC%97%90%EC%84%9C-flow-%EB%A1%9C-%EB%B0%98%ED%99%98%EB%B0%9B%EC%95%84%EC%84%9C-stateflow-%EB%A1%9C-%EC%82%AC%EC%9A%A9%ED%95%98%EA%B8%B0)
+
+### 양수진
+
+- [안드로이드에서 지문 인증 하기!](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%96%91%EC%88%98%EC%A7%84#%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C%EC%97%90%EC%84%9C-%EC%A7%80%EB%AC%B8-%EC%9D%B8%EC%A6%9D-%ED%95%98%EA%B8%B0)
+- [Firebase Google 로그인 세팅 중 겪은 오류](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%96%91%EC%88%98%EC%A7%84#-firebase-google-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EC%84%B8%ED%8C%85-%EC%A4%91-%EA%B2%AA%EC%9D%80-%EC%98%A4%EB%A5%98)
+- [양탐정의 viewModelScope.launch 살인사건 수사일지](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%96%91%EC%88%98%EC%A7%84#-firebase-google-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EC%84%B8%ED%8C%85-%EC%A4%91-%EA%B2%AA%EC%9D%80-%EC%98%A4%EB%A5%98)
+
+### 김명석
+
+- [벡터 이미지를 편집해보자!](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EA%B9%80%EB%AA%85%EC%84%9D#%EB%B2%A1%ED%84%B0-%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%A5%BC-%ED%8E%B8%EC%A7%91%ED%95%B4%EB%B3%B4%EC%9E%90)
+- [ItemDecorator 를 이용한 아이템 Offset 설정!](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EA%B9%80%EB%AA%85%EC%84%9D#%EB%B2%A1%ED%84%B0-%EC%9D%B4%EB%AF%B8%EC%A7%80%EB%A5%BC-%ED%8E%B8%EC%A7%91%ED%95%B4%EB%B3%B4%EC%9E%90)
+
+### 이지훈
+
+- [리뷰어 등록을 자동으로 해보자](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%9D%B4%EC%A7%80%ED%9B%88)
+- [Mockk을 활용한 테스트](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%9D%B4%EC%A7%80%ED%9B%88)
+- [검색 결과를 Room에 캐싱해보자!](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%9D%B4%EC%A7%80%ED%9B%88#%EA%B2%80%EC%83%89-%EA%B2%B0%EA%B3%BC%EB%A5%BC-room%EC%97%90-%EC%BA%90%EC%8B%B1%ED%95%B4%EB%B3%B4%EC%9E%90)
+- [Room One to Many](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%9D%B4%EC%A7%80%ED%9B%88#room-one-to-many)
+
 ## 👾 BEEP
 
 - [기획](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A7%BE-%EC%9A%94%EA%B5%AC%EC%82%AC%ED%95%AD)
@@ -9,26 +38,6 @@
 ## 🗣 Ground Rule
 
 - [팀 규칙](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A4%9D-Ground-Rule)
-
-## ✍️ BEEP Tech Blog
-
-### [우리가 왜 이런 선택을 했을까?](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A4%94-Why)
-
-### 박명범
-
-- [박명범](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EB%B0%95%EB%AA%85%EB%B2%94)
-
-### 양수진
-
-- [양수진](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%96%91%EC%88%98%EC%A7%84)
-
-### 김명석
-
-- [김명석](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EA%B9%80%EB%AA%85%EC%84%9D)
-
-### 이지훈
-
-- [이지훈](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%9D%B4%EC%A7%80%ED%9B%88)
 
 ## ✏️ Conventions
 
