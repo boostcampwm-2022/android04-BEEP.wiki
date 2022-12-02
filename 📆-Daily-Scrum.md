@@ -598,3 +598,21 @@ if (zoom < MAX_ZOOM && cropWidth < width / 2f && cropHeight < height / 2f) {
 - 보안 세팅 정리 예정
 - 위치 권한 처리할 예정
 - 알람 관리 고민할 예정 (알람 이후에 설정 다룰 예정)
+
+## ✅ Daily 19
+
+### 김명석
+- GifticonRecognizer Flow 작성 및 구현
+
+### 이지훈
+- Shimmer 도입
+- 홈 화면 Lottie
+- 홈 화면 데이터 유무에 따른 분기
+
+### 박명범
+- Brand 로 필터링
+- hashMap 를 이용하여 add/remove 를 하여 Recomposition이 일어나지 않는 현상 해결
+
+### 양수진
+- 설정에서 들어가면 터지던 오류 해결
+- ViewModelScope.launch 살해 사건 수사
