@@ -4,7 +4,7 @@
 <summary> 👨‍🔧 리뷰어 등록을 자동으로 해보자!</summary>
 <div markdown="1">
 
-### 리뷰어 등록에는 다양한 방법이 존재한다!
+## 리뷰어 등록에는 다양한 방법이 존재한다!
 
 [참고](https://goodgid.github.io/Github-CODEOWNERS/#summary)
 
@@ -54,6 +54,8 @@
 <details>
 <summary> 🤔 Mockk</summary>
 <div markdown="1">
+
+## Mockk
 
 ```gradle
 testImplementation 'junit:junit:4.12' // junit
@@ -184,6 +186,8 @@ class com.example.mockk_example.Interface$Subclass1
 <summary> 🎓 카카오 검색 결과 캐싱 - 1</summary>
 <div markdown="1">
 
+## 검색 결과를 Room에 캐싱해보자!
+
 > 어쩌다보니 카카오 검색 결과를 캐싱을 하게 된 사람의 이야기입니다...
 
 ### ❓ 왜 검색 결과를 캐싱을 하게 됐는가?
@@ -254,6 +258,8 @@ private fun longitudeInDifference(latitude: Double, diff: Int): Double {
 <details>
 <summary> 🎓 Room One to Many</summary>
 <div markdown="1">
+
+## Room One to Many
 
 ### ✍️ 우선 Room 부터 간단하게 요약해보자!
 
