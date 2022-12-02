@@ -1,6 +1,5 @@
 ## 🧰 String Resource ViewModel 에서 시원하게 써보자
 
-> ViewModel 에서 Usecase
 ```kotlin
 val registeredSizeText = gifticonList.map { list ->
     if (list.isNotEmpty()) {
