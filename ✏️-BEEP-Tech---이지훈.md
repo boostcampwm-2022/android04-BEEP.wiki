@@ -4,6 +4,8 @@
 <summary> 👨‍🔧 리뷰어 등록을 자동으로 해보자!</summary>
 <div markdown="1">
 
+### 리뷰어 등록에는 다양한 방법이 존재한다!
+
 [참고](https://goodgid.github.io/Github-CODEOWNERS/#summary)
 
 > 다양한 방법이 존재하지만 Team으로 다루는 방법으로 이야기 해보겠습니다!
