@@ -14,7 +14,7 @@ val registeredSizeText = gifticonList.map { list ->
 
 위의 조건이 우리를 힘들게 만들고 있다  
 기존에는 이러한 상황을 해결 하기 위해 TextView를 2개를 사용하고 list.size 만 넘기는 방법을 선택하거나  
-값은 Activity 에서 collect 하여 getString을 이용하여 Format 된 String 을 표현하였다
+Activity 에서 collect 하여 getString을 이용하여 Format 된 String 을 표현하였다
 
 이러한 상황을 해결하고자 UIText 객체와 DataBinding을 이용 해보기로 하였다.
 ```kotlin
