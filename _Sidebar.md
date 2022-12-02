@@ -12,6 +12,8 @@
 
 ## ✍️ BEEP Tech Blog
 
+### [우리가 왜 이런 선택을 했을까?](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A4%94-Why)
+
 ### 박명범
 
 - [박명범](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EB%B0%95%EB%AA%85%EB%B2%94)
