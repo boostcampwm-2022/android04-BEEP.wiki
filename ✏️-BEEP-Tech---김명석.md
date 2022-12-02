@@ -4,6 +4,8 @@
 <summary> ✂️ 벡터 이미지를 편집해보자!</summary>
 <div markdown="1">
 
+## 벡터 이미지를 편집해보자!
+
 ![image](https://user-images.githubusercontent.com/9216335/201506512-7b7a0ab7-e69c-4aa8-a439-78537185c004.png)  
 
 문득 새벽에 이미지를 찾지 못한 경우 이미지를 보여주기 위해 사용하는 이미지를 표현하기 위해 12dp 만큼 padding을 줘야한다는 점이 마음에 들지 않았다.  
