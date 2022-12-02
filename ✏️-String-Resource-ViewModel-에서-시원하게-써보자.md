@@ -61,6 +61,11 @@ binding 초기화시 값이 null 이 들어오는 것을 대응을 해준다.
 ```
 xml 에서는 위와 같이 사용을 한다
 
+```xml
+<string name="add_gifticon_registered">%d개 등록됨</string>
+```
+string.xml 에 저장되어 있는 Resource
+
 ```kotlin
 val registeredSizeText = gifticonList.map { list ->
     if (list.isNotEmpty()) {
