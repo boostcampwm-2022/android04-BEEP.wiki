@@ -81,7 +81,7 @@
 - [Day08_Why](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%A4%94-Why#day08)
 - [Day09](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-09)
 - [Day10](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-10)
-- [BEEP 2주차.pptx 다운로드](https://docs.google.com/presentation/d/1bMgz6CBPxrg5wVBnjMI04_kU7K-8CL_Z/edit?usp=share_link&ouid=105904119499379332787&rtpof=true&sd=true)
+- [BEEP 2주차.pptx 바로가기](https://docs.google.com/presentation/d/1bMgz6CBPxrg5wVBnjMI04_kU7K-8CL_Z/edit?usp=share_link&ouid=105904119499379332787&rtpof=true&sd=true)
 
 </div>
 
@@ -96,7 +96,7 @@
 - [Day13](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-13)
 - [Day14](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-14)
 - [Day15](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-15)
-- [BEEP 3주차.pptx 다운로드](https://docs.google.com/presentation/d/1sD_YxbTdpUvlNos-_Q9QcvErPG6gPb5d/edit?usp=share_link&ouid=105904119499379332787&rtpof=true&sd=true)
+- [BEEP 3주차.pptx 바로가기](https://docs.google.com/presentation/d/1sD_YxbTdpUvlNos-_Q9QcvErPG6gPb5d/edit?usp=share_link&ouid=105904119499379332787&rtpof=true&sd=true)
 
 </div>
 </details>
@@ -109,7 +109,7 @@
 - [Day17](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-17)
 - [Day18](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-18)
 - [Day19](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-19)
-- [BEEP 4주차.pptx 다운로드](https://docs.google.com/presentation/d/1wzA7TmR7I9e0KPOm5MEJhCXAVkt0WAEz/edit?usp=share_link&ouid=105904119499379332787&rtpof=true&sd=true)
+- [BEEP 4주차.pptx 바로가기](https://docs.google.com/presentation/d/1wzA7TmR7I9e0KPOm5MEJhCXAVkt0WAEz/edit?usp=share_link&ouid=105904119499379332787&rtpof=true&sd=true)
 
 </div>
 </details>
@@ -122,6 +122,7 @@
 - [Day22](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-22)
 - [Day23](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-23)
 - [Day24](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-24)
+- [BEEP 5주차.pptx 바로가기](https://docs.google.com/presentation/d/1yZiecpQ-Ekbg58m_9q0bRb4fJ9_CDRzO/edit?usp=sharing&ouid=112581365362283240433&rtpof=true&sd=true)
 
 </div>
 </details>
