@@ -122,6 +122,7 @@
 - [Day22](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-22)
 - [Day23](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-23)
 - [Day24](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-24)
+- [Day25](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%F0%9F%93%86-Daily-Scrum#-daily-25)
 - [BEEP 5주차.pptx 바로가기](https://docs.google.com/presentation/d/1yZiecpQ-Ekbg58m_9q0bRb4fJ9_CDRzO/edit?usp=sharing&ouid=112581365362283240433&rtpof=true&sd=true)
 
 </div>
