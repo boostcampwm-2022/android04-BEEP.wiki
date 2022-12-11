@@ -27,6 +27,7 @@
 - [Mockk을 활용한 테스트](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%9D%B4%EC%A7%80%ED%9B%88)
 - [검색 결과를 Room에 캐싱해보자!](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%9D%B4%EC%A7%80%ED%9B%88#%EA%B2%80%EC%83%89-%EA%B2%B0%EA%B3%BC%EB%A5%BC-room%EC%97%90-%EC%BA%90%EC%8B%B1%ED%95%B4%EB%B3%B4%EC%9E%90)
 - [Room One to Many](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%9D%B4%EC%A7%80%ED%9B%88#room-one-to-many)
+- [CustomException 과 Result를 적극 활용해보자!](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%9D%B4%EC%A7%80%ED%9B%88#custom-exception%EC%99%80-result%EB%A5%BC-%EC%A0%81%EA%B7%B9-%ED%99%9C%EC%9A%A9%ED%95%B4%EB%B3%B4%EC%9E%90)
 
 ## 👾 BEEP
 
