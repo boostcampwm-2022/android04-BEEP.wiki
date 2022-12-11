@@ -1,5 +1,3 @@
-암호화
-
 ## KeyStore
 
 https://developer.android.com/training/articles/keystore?hl=ko
