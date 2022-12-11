@@ -600,8 +600,46 @@ override suspend fun getBrandPlaceInfo(
 이렇게 실행돼서 돌아온 값을 핸들링 해보자!
 
 ```kotlin
-getBrandPlaceInfosUseCase(allBrands.value, x, y, SEARCH_SIZE)
-    .mapCatching { brand -> brand.toPresentation() }
+getBrandPlaceInfosUseCase()
+    .onSuccess { brands ->
+        // 성공일 때 로직 처리
+    }
+    .onFailure { throwable ->
+        when (throwable) {
+            BeepError.NetworkFailure -> // 네트워크 에러 처리
+            else -> // 에러 처리
+        }
+
+    }
+```
+
+- viewModel에서 해당 UseCase의 반환값이 Result 객체로 들어오니 2가지 정도의 선택지를 가질 수 있다.
+- onSuccess -> Result.Success 일때 실행할 로직
+- onFailure -> Result.Failure 일때 실행할 로직
+
+> 이렇게 Exception을 상속 받은 클래스를 직접 만들어서 error을 핸들링하고 각 Result에 맞춰서 여러가지 상태를 부여할 수 있다!
+
+## View의 Event를 처리하기 위한 상태 클래스를 만들어보자!
+
+```kotlin
+sealed class UiState {
+    object Loading : UiState()
+    data class Success(val item: BrandPlaceInfoUiModel) : UiState()
+    object NetworkFailure : UiState()
+    object NotFoundResults : UiState()
+    object Failure : UiState()
+}
+
+```
+
+- ViewModel에서 이렇게 사용이 가능하다.
+
+```kotlin
+
+private val _uiState: MutableEventFlow<UiState<Unit>> = MutableEventFlow()
+val uiState = _uiState.asEventFlow()
+
+getBrandPlaceInfosUseCase()
     .onSuccess { brands ->
         when (brands.isNullOrEmpty()) {
             true -> _uiState.emit(UiState.NotFoundResults)
@@ -618,13 +656,56 @@ getBrandPlaceInfosUseCase(allBrands.value, x, y, SEARCH_SIZE)
     }
 ```
 
-- viewModel에서 해당 UseCase의 반환값이 Result 객체로 들어오니 2가지 정도의 선택지를 가질 수 있다.
-- onSuccess -> Result.Success 일때 실행할 로직
-- onFailure -> Result.Failure 일때 실행할 로직
+- View에서 Collect해서 이벤트에 따라서 처리를 해주면 된다.
+- 비즈니스 로직 `getBrandPlaceInfosUseCase()` 은 상태값(UiState)만 변경을 한다.
+- 상태가 변경될 때마다 View에서 Collect 해서 해당 상태로 업데이트를 하면 된다.
 
-> 이렇게 Exception을 상속 받은 클래스를 직접 만들어서 error을 핸들링하고 각 Result에 맞춰서 여러가지 상태를 부여할 수 있다!
+### 그러면 이런 코드들의 이점은 무엇일까?
 
-## View의 Event를 처리하기 위한 상태 클래스를 만들어보자!
+- viwe의 업데이트와 비즈니스 로직 코드를 완벽하게 분리할 수 있다.
+  - 즉 상태 관리와 비즈니스 로직에 각각 집중을 할 수 있게 됩니다.
+- 상태 값에 따른 UI 변화를 한 눈에 확인할 수 있다.
+- 상태에 따른 SideEffect를 고려하지 않아도 된다.
+
+### 그럼 지금 UiState가 완벽한가?
+
+- 그건 아니다. 지금 Item은 특정 클래스에만 의존적이다.
+- 즉 나 혼자 쓸려고 만든거나 마찬가지이고 다른 사람들은 이 클래스를 또 만들어서 처리해야만 한다.
+- 그렇기에 이것은 개선을 해야만 하고 할 방법은 존재한다.
+
+### 제네릭을 활용한 일반화
+
+```kotlin
+
+// 개선 전
+
+sealed class UiState {
+    object Loading : UiState()
+    data class Success(val item: BrandPlaceInfoUiModel) : UiState()
+    object NetworkFailure : UiState()
+    object NotFoundResults : UiState()
+    object Failure : UiState()
+}
+
+// 개선 후
+
+sealed class UiState<out T> {
+    object Loading : UiState<Nothing>()
+    data class Success<out T>(val item: T) : UiState<T>()
+    object NetworkFailure : UiState<Nothing>()
+    object NotFoundResults : UiState<Nothing>()
+    object Failure : UiState<Nothing>()
+}
+
+```
+
+- 이러한 일반화를 통해 Network를 사용하는 모든 비즈니스 로직에서 재사용이 가능해졌다!
 
 
+### 마지막 정리
 
+- 상태를 설계해서 별도로 관리한다.
+- 비즈니스 로직은 상태값만 변경한다.
+- UI는 상태가 변경되는 것을 감지해서 자동으로 변경하게 한다.
+- 비즈니스 로직이 변경돼도 UI코드에 영향을 주지 않는다.
+- 비즈니스 로직과 UI 코드가 분리가 됐다.
