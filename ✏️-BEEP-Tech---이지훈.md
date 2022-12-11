@@ -416,6 +416,8 @@ private fun longitudeInDifference(latitude: Double, diff: Int): Double {
 
 ![image](https://user-images.githubusercontent.com/53300830/201970063-3e3e53d3-d189-4009-80cb-70e189f3c606.png)
 
+---
+
 ## Custom Exception와 Result를 적극 활용해보자!
 
 > 우선 Result를 잘 다뤄보자.   
@@ -533,7 +535,7 @@ runCatching {
 ### Recover, RecoverCatching
 
 > map이 runCatcing이 성공할 경우 호출됐다면 recover은 실패했을때 호출 된다.
->
+
 - runCacing 문에서 에러가 발생할 경우 recover, recoverCatching문이 호출된 후 리턴갓을 onSuccess로 전달한다.
 - 하지만 map과 mapCatching이 다른 것처럼 둘은 다르다.
 
@@ -561,7 +563,7 @@ runCatching {
 }
 ```
 
-> 그러면 CustomException을 만들어서 runCatching으로 처리해보자!
+## 그러면 CustomException을 만들어서 runCatching으로 처리해보자!
 
 ### data 레이어
 ```kotlin
