@@ -418,6 +418,210 @@ private fun longitudeInDifference(latitude: Double, diff: Int): Double {
 
 ## Custom Exception와 Result를 적극 활용해보자!
 
+> 우선 Result를 잘 다뤄보자.   
+> Result를 잘 다루기 위해서는 runCatcing을 알아야한다. 블록 안에서 성공 실패 여부가 캡슐화된 Result<T> 형태로 리턴한다.
+
+![Untitled](https://user-images.githubusercontent.com/53300830/206889126-3ca24852-805b-400f-955b-241f0880e7e7.png)
+
+```kotlin
+@InlineOnly
+@SinceKotlin("1.3")
+public inline fun <R> runCatching(block: () -> R): Result<R> {
+  return try {
+    Result.success(block())
+  } catch (e: Throwable) {
+    Result.failure(e)
+  }
+}
+```
+
+```kotlin
+val colorName: Result<String> = runCatching {
+    when (color) {
+        Color.BLUE -> "파란색"
+        Color.RED -> "빨간색"
+        Color.YELLOW -> "노란색"
+        Color.ARMARNTH -> throw Error("처음 들어보는 색")
+    }
+}.onSuccess {  ->
+    // 성공시 실행
+}.onFailure { it:Throwable ->
+    // 실패시 실행
+}
+```
+
+### 프로퍼티
+
+- Result<T> 타입은 isSuccess와 isFailure를 프로퍼티로 갇는다.
+
+```kotlin
+if(colorName.isSuccess){ 성공시 호출 }
+if(colorName.isFailure){ 실패시 호출 }
+```
+
+## Result 타입에서 값 가져오기
+
+```kotlin
+colorName.getOrThrow() 
+// runBlocking문에서 에러가 발생한경우 해당에러를 리턴합니다.
+
+colorName.getOrDefault(defaultValue = "미상") 
+//runBlocking문에서 에러가 발생한경우 defaultValue 파라미터를 리턴합니다.
+
+colorName.getOrNull()
+// runBlock문에서 에러가 발생한경우 null값을 리턴합니다.
+
+colorName.getOrElse{ exception: Throwable -> 
+	..
+}
+// runBlocking문에서 에러가 발생한경우 exception을 인자로받아
+// 블록안의 값을 리턴합니다.캡슐화된 타입값과 같아야하기때문에 다른타입을
+// 리턴하고싶다면 아래 mapCatching을 사용해야합니다.
+```
+
+```kotlin
+val firstUserAge: Result<Int> = runCatching {
+    "123"
+}.map { it: String ->
+    it.toInt()
+}
+
+val secondUserAge: Result<Int> = runCatching {
+    "123"
+}.mapCatching { it: String ->
+    it.toInt()
+}
+```
+
+- 둘 다 `getOrNull()` 인스턴스 호출시 123 값을 리턴한다.
+- 동일하게 동작하는 것 같아 보이지만 에러가 발생한다면 다르게 처리하게 된다.
+
+### map
+
+```kotlin
+try {
+    runCatching {
+        database.getUser(id)
+    }.map { user: User? ->
+        //강제로 에러를 발생시킵니다.
+        throw Error("유저정보를 가져올 수 없습니다.")
+    }.onSuccess {
+        //map 블록에서 에러 발생시 실행되지않습니다.
+    }.onFailure {
+        //map 블록에서 에러 발생시 실행되지 않습니다.
+    }
+} catch (e:Exception) {
+    //map 블록에서  발생한 에러를 인자로받아 호출됩니다.
+}
+```
+
+### mapCatching
+
+```kotlin
+runCatching {
+    database.getUser(id)
+}.mapCatching { user: User? ->
+    //강제로 에러를 발생시킵니다.
+    throw Error("유저정보를 가져올 수 없습니다.")
+}.onSuccess {
+    //mapCatching 블록에서 에러 발생시 실행되지않습니다.
+}.onFailure {
+    //mapCatching 블록에서 에러 발생시 호출됩니다. 
+}
+```
+
+### Recover, RecoverCatching
+
+> map이 runCatcing이 성공할 경우 호출됐다면 recover은 실패했을때 호출 된다.
+>
+- runCacing 문에서 에러가 발생할 경우 recover, recoverCatching문이 호출된 후 리턴갓을 onSuccess로 전달한다.
+- 하지만 map과 mapCatching이 다른 것처럼 둘은 다르다.
+
+```kotlin
+try {
+    runCatching {
+       throw Error("runBlock문 에러발생")
+    }.recover { it: String ->
+        throw Error("recover문 에러발생")
+    }.onFailure {
+        //에러가 전달되지않습니다.
+    }
+} catch (e: Exception) {
+    //recover에서 발생한 에러가 받아집니다.
+}
+```
+
+```kotlin
+runCatching {
+    throw Error("runBlock문 에러발생")
+}.recoverCatching { it: String ->
+    throw Error("recover문 에러발생")
+}.onFailure {
+    //이곳에서 에러를 받습니다.
+}
+```
+
+> 그러면 CustomException을 만들어서 runCatching으로 처리해보자!
+
+### data 레이어
+```kotlin
+sealed class BeepErrorData(
+    override val message: String? = null,
+    override val cause: Throwable? = null
+) : Exception(message, cause) {
+
+    // data 레이어에서 생길 수 있는 문제 명시
+    object NetworkFailure : BeepErrorData()
+}
+```
+
+```kotlin
+// BrandRemoteDataSourceImpl
+override suspend fun getBrandPlaceInfo(
+    brandName: String,
+    x: Dms,
+    y: Dms,
+    size: Int
+): Result<List<BrandPlaceInfoDataContainer.BrandPlaceInfoData>> {
+    val vertex = LocationConverter.getVertex(x, y)
+
+    // 네트워크 요청간에 exception이 생길 수도 있는 곳에 runCatching으로 잡는다.
+    val result = runCatching { networkApiService.getAllBrandPlaceInfo(brandName, vertex, size).documents }
+    return when (val exception = result.exceptionOrNull()) { // 결과를 exceptionOrNull로 빼준다.
+        null -> result // null 이면 값이 정상적으로 들어왔다는 의미
+        is UnknownHostException -> Result.failure(BeepErrorData.NetworkFailure) // UnknownHostException를 내가 지정한 NetworkFailure로 변경해서 에러 위임
+        else -> Result.failure(exception) // 그 외의 에러들 전부 exception에 넣어서 위임
+    }
+}
+```
+
+이렇게 실행돼서 돌아온 값을 핸들링 해보자!
+
+```kotlin
+getBrandPlaceInfosUseCase(allBrands.value, x, y, SEARCH_SIZE)
+    .mapCatching { brand -> brand.toPresentation() }
+    .onSuccess { brands ->
+        when (brands.isNullOrEmpty()) {
+            true -> _uiState.emit(UiState.NotFoundResults)
+            false -> _uiState.emit(UiState.Success(brands))
+        }
+    }
+    .onFailure { throwable ->
+        _uiState.emit(
+            when (throwable) {
+                BeepError.NetworkFailure -> UiState.NetworkFailure
+                else -> UiState.Failure
+            }
+        )
+    }
+```
+
+- viewModel에서 해당 UseCase의 반환값이 Result 객체로 들어오니 2가지 정도의 선택지를 가질 수 있다.
+- onSuccess -> Result.Success 일때 실행할 로직
+- onFailure -> Result.Failure 일때 실행할 로직
+
+> 이렇게 Exception을 상속 받은 클래스를 직접 만들어서 error을 핸들링하고 각 Result에 맞춰서 여러가지 상태를 부여할 수 있다!
+
 ## View의 Event를 처리하기 위한 상태 클래스를 만들어보자!
 
 
