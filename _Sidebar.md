@@ -14,6 +14,7 @@
 - [안드로이드에서 지문 인증 하기!](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%96%91%EC%88%98%EC%A7%84#%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C%EC%97%90%EC%84%9C-%EC%A7%80%EB%AC%B8-%EC%9D%B8%EC%A6%9D-%ED%95%98%EA%B8%B0)
 - [Firebase Google 로그인 세팅 중 겪은 오류](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%96%91%EC%88%98%EC%A7%84#-firebase-google-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EC%84%B8%ED%8C%85-%EC%A4%91-%EA%B2%AA%EC%9D%80-%EC%98%A4%EB%A5%98)
 - [양탐정의 viewModelScope.launch 살인사건 수사일지](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%96%91%EC%88%98%EC%A7%84#-firebase-google-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EC%84%B8%ED%8C%85-%EC%A4%91-%EA%B2%AA%EC%9D%80-%EC%98%A4%EB%A5%98)
+- [쉿! KeyStore과 Cipher](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%EC%89%BF!-KeyStore%EA%B3%BC-Cipher)
 
 ### 김명석
 
