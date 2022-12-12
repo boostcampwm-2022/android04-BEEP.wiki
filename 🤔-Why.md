@@ -7,7 +7,7 @@
 [공식문서 - Groovy -> KTS](https://developer.android.com/studio/build/migrate-to-kts)  
 [우아한 형제들 기술블로그 - Gradle Kotlin DSL 이야기](https://techblog.woowahan.com/2625/)
 
-- Kotlin으로 변경을 한다면 더 나은 컴파일 시간 및 IDE에서 제공해주는 기능을 더 잘 사용할 수 있다.
+- Kotlin으로 변경을 한다면 IDE에서 제공해주는 기능을 더 잘 사용할 수 있다.
   - 코드 자동완성
   - 오류코드 강조
 
