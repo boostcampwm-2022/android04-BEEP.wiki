@@ -858,3 +858,12 @@ PIN (월/화)
 - 오후에는 녹음까지 해서 피피티 합치기로
 
 
+## 🏖 Daily 29
+
+- 휴가
+
+## ✅ Daily 30
+
+- 발표 자료 점검
+- CI/CD 재시도 (Firebase Distribution 실패)
+
