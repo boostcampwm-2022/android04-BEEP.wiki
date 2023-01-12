@@ -1,7 +1,7 @@
 ### import Wildcard 방지
 [Wildcard - 방지](https://hooun.tistory.com/18)    
 ![import](https://user-images.githubusercontent.com/9216335/200279155-b9ed2363-940d-4a53-bf88-f49e5c20bf28.png)  
-File - Settings - Editor - Kotlin - imports
+File - Settings - Editor - Code Style - Kotlin - imports
 * Top-Level Symbols
   * Use single name import 선택
 
