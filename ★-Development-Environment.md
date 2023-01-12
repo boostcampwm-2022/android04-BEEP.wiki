@@ -7,7 +7,7 @@ File - Settings - Editor - Code Style - Kotlin - imports
 
 ### Hard wrap Setting
 ![wrappingAndBraces](https://user-images.githubusercontent.com/9216335/200279819-d1c7650e-69ea-445c-b9f2-ea9f3d7abc39.png)  
-File - Settings - Editor - Kotlin - Wrapping and Braces
+File - Settings - Editor - Code Style - Kotlin - Wrapping and Braces
 * Hard wrap at : 120
 
 ### ktLint
@@ -30,7 +30,7 @@ File - Settings - Plugins - JSON to Kotlin Class
 
 **SHA-1 키확인**
 
-- keytool -list -v -alias androiddebugkey -keystore %USERPROFILE%\.android\debug.keystore  
+- keytool -list -v -alias androiddebugkey -keystore %USERPROFILE%\\.android\debug.keystore  
 - 비밀번호는 android  
 
 **Firebase 키 등록**
