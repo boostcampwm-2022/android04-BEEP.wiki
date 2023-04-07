@@ -1017,12 +1017,27 @@ https://developer.android.com/topic/libraries/architecture/viewmodel
 **하나에!** *문서를!* **둘에!** *잘읽자!* ***악!!***
 
 
+</div>
+</details>
 
+<details>
+<summary> 🔑 Chiper와 KeyStore </summary>
+<div markdown="1">
 
 </div>
 </details>
 
-### 작성 예정
-- Chiper와 KeyStore
-- WorkManager
-- Preference DataStore를 사용하게 된 이유... (짧음)
+<details>
+<summary> 👷🏻 WorkManager 알림과 위젯을 사용해보자! </summary>
+<div markdown="1">
+
+</div>
+</details>
+
+<details>
+<summary> 🎀 애니메이션으로 삡에 숨결 불어넣기 </summary>
+<div markdown="1">
+
+</div>
+</details>
+
