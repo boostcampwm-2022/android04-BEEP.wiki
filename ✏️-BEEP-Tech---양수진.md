@@ -1021,8 +1021,157 @@ https://developer.android.com/topic/libraries/architecture/viewmodel
 </details>
 
 <details>
-<summary> 🔑 Chiper와 KeyStore </summary>
+<summary> 🔑 쉿! Chiper와 KeyStore </summary>
 <div markdown="1">
+
+## KeyStore
+
+[https://developer.android.com/training/articles/keystore?hl=ko](https://developer.android.com/training/articles/keystore?hl=ko)
+
+- 앱 서명에 사용하는 `Android KeyStore Service`와는 다른 `KeyStore`입니다!!
+- 암호화 키를 컨테이너에 저장. 컨테이너에 저장된 정보를 사용자가 직접 추출하거나 열어볼 수 없고 시스템 측에서만 접근 가능
+- 앱 삭제 시 키도 함께 삭제, APK를 까서 접근도 불가
+- Android M (API 23) 이상부터 사용 가능
+
+**PIN번호를 암호화, 복호화하는 비밀키를 KeyStore에 저장해서 안전하게 보호하자!**
+
+## Cipher로 암호화 & 복호화
+
+### 요약
+
+1. 비밀키 획득
+2. 용도에 맞게 Cipher 생성 및 init
+3. `doFinal`로 암호화/복호화
+
+---
+
+## 1. 비밀키 획득
+
+비밀키가 없으면? KeyGenerator를 이용해 비밀키를 만들어 Keystore에 저장!
+
+이미 비밀키를 만들었다면? KeyStore에서 가져와서 사용!
+
+KeyStore에서 별칭 String을 기준으로 key를 구별한다.
+
+```kotlin
+    private fun getKey(keyName: String): Key {
+        if (keyStore.isKeyEntry(keyName).not()) {
+            createKey(keyName)
+        }
+        return keyStore.getKey(keyName, null)
+    }
+
+```
+
+키가 없다면 아래와 같이 생성하고 있습니다.
+
+```kotlin
+    private fun createKey(keyName: String) {
+        val keyGenerator = KeyGenerator.getInstance(KEY_ALGORITHM, KEYSTORE_NAME)
+        val keyGenParameterSpec = when (keyName) {
+            KEY_NAME_FINGERPRINT -> {
+                KeyGenParameterSpec.Builder(
+                    KEY_NAME_FINGERPRINT,
+                    KeyProperties.PURPOSE_ENCRYPT
+                ).setBlockModes(BLOCK_MODE)
+                    .setEncryptionPaddings(ENCRYPTION_PADDING)
+                    .setUserAuthenticationRequired(false)
+                    .build()
+            }
+            KEY_NAME_PIN -> {
+                KeyGenParameterSpec.Builder(
+                    KEY_NAME_PIN,
+                    KeyProperties.PURPOSE_ENCRYPT or KeyProperties.PURPOSE_DECRYPT
+                ).setBlockModes(BLOCK_MODE)
+                    .setEncryptionPaddings(ENCRYPTION_PADDING)
+                    .setDigests(KeyProperties.DIGEST_SHA256)
+                    .setUserAuthenticationRequired(false)
+                    .build()
+            }
+            else -> return
+        }
+        keyGenerator.init(keyGenParameterSpec)
+        keyGenerator.generateKey()
+    }
+
+```
+
+- PIN과 Fingerprint 2가지 곳에서 key가 필요(했었음)해서 구별해서 생성하도록
+- 암호화/복호화를 해야하는 PIN은 `PURPOSE_ENCRYPT`와 `PURPOSE_DECRYPT` 속성을 모두 가지도록 설정
+- BlockMode, Padding 등의 옵션을 설정. 자세한 설명은 아래에서 이어집니다.
+
+## 2. Cipher
+
+- javax.crypto.Cipher에 포함된 클래스
+- Cipher로 손쉽게 암호화, 복호화할 수 있다.
+- 지원 알고리즘
+    - AES, DES, Blowfish, DESede, DSA, RC2, PBE 등…
+- 알고리즘 모드
+    - None, CBC(Cipher Block Chaining), CFB(Cipher Feedback), CTR(Counter) 등…
+- Cipher에서 지원하는 알고리즘 패딩
+    - NoPadding, PKCS5Padding, PKCS7Padding 등…
+
+위 3개를 조합해서 Cipher 인스턴스를 생성
+
+**CBC 또는 GCM 모드에서 256비트 키를 갖는 AES 방식**이 권장 알고리즘이라고 해서
+
+`Cipher.getInstance("AES/CBC/PKCS7Padding")` 를 사용하기로 했다.
+
+```kotlin
+// const로 관리
+private const val KEY_ALGORITHM = KeyProperties.KEY_ALGORITHM_AES
+private const val BLOCK_MODE = KeyProperties.BLOCK_MODE_CBC
+private const val ENCRYPTION_PADDING = KeyProperties.ENCRYPTION_PADDING_PKCS7
+private const val TRANSFORMATION = "$KEY_ALGORITHM/$BLOCK_MODE/$ENCRYPTION_PADDING"
+Cipher.getInstance(TRANSFORMATION)
+```
+
+## 3. 암호화/복호화
+
+```kotlin
+val pin = "258025"
+val cipher = Cipher.getInstance(TRANSFORMATION)
+
+// 암호화
+cipher.init(Cipher.ENCRYPT_MODE, secretKey)
+val encrypted = cipher.doFinal(pin.toByteArray(Charsets.UTF_8))
+val iv = cipher.iv
+
+// 복호화
+cipher.init(Cipher.DECRYPT_MODE, secretKey, IvParameterSpec(iv))
+val decrypted = cipher.doFinal(encrypted)
+println(decrypted)
+
+>>> ���Z��H�_	���
+```
+
+- secretKey를 가지고 용도에 맞게 cipher를 init합니다. (Cipher.ENCRYPT_MODE/Cipher.ENCRYPT_MODE)
+- `doFianl`로 암호화/복호화할 수 있습니다.
+- 암호화를 하면 `cipher.iv`라는 값이 튀어나오는데, 따로 지정하지 않아 랜덤값이 생성됩니다.
+- 복호화를 할 땐 암호화할 때 튀어나왔던 저 `cipher.iv`가 필요합니다.
+- `cipher.iv`를 지정한다면 무.조.건 16bit 여야만 합니다.
+
+---
+
+## 암호화는 했는데... AES가 뭔지는 알아야겠지? 🤔
+
+## AES
+
+- Advanced Encryption Standard
+- 대칭키 알고리즘: 암호화와 복호화 과정에서 동일한 키를 사용한다.
+- AES-128, AES-192, AES-256 (뒤에 붙은 숫자는 키의 길이. bit)
+
+## CBC
+
+![https://user-images.githubusercontent.com/69582122/206920488-c55ee34d-b5fe-4800-82aa-8c01f363b1a7.png](https://user-images.githubusercontent.com/69582122/206920488-c55ee34d-b5fe-4800-82aa-8c01f363b1a7.png)
+
+- AES는 128비트의 고정된 블록 단위로 암호화를 수행한다 (Cipher Block Chaining)
+- 이전에 암호화 했던 블록과 XOR 연산을 하며 암호화 수행
+-> 첫번째로 암호화되는 블록은 XOR 할 대상이 없다
+-> 이때 쓰이는 것이 IV (Initailiztion Vector).
+- 128비트 단위로 수행되기 때문에 IV도 128비트, 곧 16바이트여야만 했던 이유가 이것이다.
+- 128비트보다 작은 블록이 생길 경우 지정한 패딩 방식에 따라 값을 채워서 암호화 한다. 우리가 지정한 `PKCS7Padding` 이 여기에 해당한다.
+    - 자세한 방식은.. 알아보기엔 너무 깊었습니다…
 
 </div>
 </details>
@@ -1031,6 +1180,174 @@ https://developer.android.com/topic/libraries/architecture/viewmodel
 <summary> 👷🏻 WorkManager 알림과 위젯을 사용해보자! </summary>
 <div markdown="1">
 
+[이지훈](https://github.com/lee-ji-hoon)과 공동으로 작성한 내용입니다.
+### 역할 분담
+양수진: 알림
+이지훈: 위젯
+
+## **WorkerManager가 필요했던 이유**
+
+---
+
+**만료 임박 기프티콘 알림**
+
+- 매일 Room에 저장된 기프티콘 중 만료일까지 3일, 7일, 14일 남은 기프티콘 알림을 보낸다.
+- 알림은 각 기프티콘 단위로 보내진다. 
+    - ex) 아메리카노 T 기프티콘의 만료일이 3일 남았습니다!
+- 알림을 누르면 Pending Intent로 해당 기프티콘의 상세 액티비티를 보여준다.
+
+**위치 기반 기프티콘 추천 위젯**
+
+- 현재 위치를 기반으로 유저에게 기프티콘을 추천해야 한다.
+- 위치를 계속 collect 할 필요는 없어 보이고 특정 시간 마다 업데이트가 됐으면 좋겠다.
+
+매일 알림과 위젯을 사용할 때, 꼭 특정 시간대에 정확할 필요는 없었다. 조금 지연되어도 상관 없다.
+어쨌든 꾸준히 내가 작업을 요청한 것들이 처리하기만 하면 됐다.
+
+### 아래와 같은 선택지에서 우리팀에 맞는 것을 선택할 수 있었다!
+
+**백그라운드 작업 분류 *(*공식 문서 피셜*)***
+
+- Immediate: 즉시 시작하고 완료되어야 하는 작업. 신속해야 함
+- Long Running: 처리하는 데 오래 걸릴 수 있는 작업. (10분 이상일 수 있음)
+- Deferrable: 나중에 시작하며 주기적으로 실행될 수 있는 예약된 작업
+
+**지속성**
+
+- Persistent work: 앱 혹은 기기가 재시작 되었을 때에도 반복적으로 실행된다.
+- Impersistent work: 프로세스가 끝나면 지속되지 않는다.
+
+<aside>
+💡 **우리의 알림 기능은 Persistent한 Deferrable 작업이다. 고로 Deferrable한 작업에 추천되는 WorkManager를 사용하기로 결정했다.**
+
+</aside>
+
+## WorkManager
+
+---
+
+### WorkManager란?
+
+- 개발자를 대신해서 비동기로 백그라운드 작업을 처리한다.
+- 앱이 종료되거나 기기가 다시 시작돼도 안정적으로 실행이 되는 지연 가능한 비동기 작업을 처리하는데 적합하다!
+
+**그럼 여기서 우리가 취할 수 있는 WorkManager의 장점은**
+
+- 반복적으로 실행할 작업을 예약할 수 있다.
+- 내부적으로 SQLite DB에 저장되어 기기를 재부팅해도 작업이 유지되고, 다시 예약되도록 보장된다.
+- 절전 기능을 사용하여 배터리 소모 걱정 없다!
+- 작업이 실패해도 유연하게 재시도를 한다.
+- 코루틴과 연결할 수 있는 유연성이 있다. 단, 상호 배타적인 것은 아니고.. WorkManager를 통해 예약된 작업 내에서 코루틴 사용이 가능하다.
+
+### 흐름
+
+1. Worker 클래스를 정의하여 `doWork()` 메서드를 override 한다.
+2. WorkRequest에 제약 조건, 입력 데이터를 할당한다.
+    - `OneTimeWorkRequest`
+    - `PeriodicWorkRequest`
+3. WorkRequest로 WorkManager에 `enqueue`하여 작업을 예약한다.
+
+### Worker
+
+- 백그라운드에서 처리하고 싶은 작업을 정의하기 위해서 사용하는 추상 클래스이다.
+- doWork()
+    - WorkManager에서 처리할 작업을 정의하며, WorkManager에서 제공하는 백그라운드 스레드에서 실행이 된다.
+    - 작업을 완료하고 결과에 따라 Worker 클래스 내에 정의된 Result 값 중에 하나를 리턴해야만 한다.
+        - Result.success() : 작업이 성공적으로 완료
+        - Result.failure(): 작업이 실패로 완료
+        - Result.retry(): 작업에 오류가 발생하여 재시도가 필요함
+
+### WorkRequest
+
+- 작업이 언제, 어떻게 처리될지를 정의합니다.
+- 처리할 작업인 Work와 작업 반복 여부, 작업 실행 조건, 제약 사항 등 작업에 대한 정보가 담겨있다.
+- onTimeWorkRequest : 반복하지 않고, 한번만 실행될 작업의 요청을 나타내는 클래스
+- PeriodicWorkRequest : 여러번 실행할 작업의 요청을 나타내는 클래스
+
+**WorkRequest 작업 제약 조건**
+
+- NetworkType: 작업 실행에 필요한 네트워크 유형을 제한
+- BatteryNotLow: 배터리가 부족하면 작업을 실행하지 않음
+- RequiresCharging: 기기가 충전중일 때만 실행
+- DeviceIdle: 기기가 유휴 상태일때만 실행.
+- StorageNotLow: 기기 저장공간이 부족하지 않을 때만 실행
+
+## WorkManager with Hilt
+
+---
+
+- Worker에서 다양한 작업을 수행시키다 보니 UseCase등이 주입되어야 할 때가 생겼다.
+    - Room DB에서 특정 조건에 맞는 데이터 조회
+    - 위치 정보를 가져와 활용하기
+- Hilt로 삽입할 수 있음
+    - 단, 추가 프로세서가 필요함
+
+```groovy
+dependencies {
+    implementation("androidx.hilt:hilt-work:1.0.0")
+    // When using Kotlin.
+    kapt("androidx.hilt:hilt-compiler:1.0.0")
+}
+```
+
+```kotlin
+@HiltWorker
+class NotificationWorker @AssistedInject constructor(
+    @Assisted context: Context,
+    @Assisted workerParams: WorkerParameters,
+    private val notificationHelper: NotificationHelper,
+    private val getGifticonsUseCase: GetGifticonsUseCase
+) : CoroutineWorker(context, workerParams)
+```
+
+- Worker의 WorkerParamters 등을 의존성 주입하기 어렵다 *(왜인지는 알아보는 중)*
+    - AssitedInject 로 동적인 파라미터들을 넣어주면 가능
+- Worker 를 생성하기 위해서는 WorkManager의 configuration을 설정해야만 한다.
+    - WorkManager의 Configuration에 set해준 HiltWorkerFactory에서 Worker가 생성된다고 한다.
+
+```kotlin
+@HiltAndroidApp
+class BeepApplication : Application(), Configuration.Provider {
+
+    @Inject
+    lateinit var workerFactory: HiltWorkerFactory
+
+    override fun getWorkManagerConfiguration() =
+        Configuration.Builder()
+            .setWorkerFactory(workerFactory)
+            .build()
+}
+```
+
+→ 이제 WorkManager를 Hilt를 통해 Custom Configuration 하게 되었다. 
+
+→  Custom Configuration 가 동작하기 위해서는 WorkManager의 default provider가 동작하지 않도록 해야한다
+
+→ AndroidManifest.xml 에서 아래와 같이 막아줄 수 있답니다. 
+
+```groovy
+<provider
+    android:name="androidx.startup.InitializationProvider"
+    android:authorities="${applicationId}.androidx-startup"
+    android:exported="false"
+    tools:node="merge">
+    <meta-data
+        android:name="androidx.work.WorkManagerInitializer"
+        android:value="androidx.startup"
+        tools:node="remove" />
+</provider>
+```
+
+[[HiltWorker | Android Developers](https://developer.android.com/reference/androidx/hilt/work/HiltWorker)](https://developer.android.com/reference/androidx/hilt/work/HiltWorker)
+
+[[WorkManager | Android Developers](https://developer.android.com/jetpack/androidx/releases/work#2.6.0-alpha01)](https://developer.android.com/jetpack/androidx/releases/work#2.6.0-alpha01)
+
+### Worker에 주입하는게 아니라 WorkManager를 주입하고 싶다면?!
+
+- `Initializer<WorkManager>` 를 구현하는 WorkManager Hilt Module을 설정하면 된다.
+- 이젠 WorkManager를 ViewModel 등에 주입시킬 수 있다!
+
+
 </div>
 </details>
 
@@ -1038,6 +1355,240 @@ https://developer.android.com/topic/libraries/architecture/viewmodel
 <summary> 🎀 애니메이션으로 삡에 숨결 불어넣기 </summary>
 <div markdown="1">
 
+## PIN 인증 애니메이션
+
+---
+
+![ezgif.com-gif-maker (12).gif](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/c9bac139-7a05-4199-a2a1-0dbe5828e972/ezgif.com-gif-maker_(12).gif)
+
+![ezgif.com-gif-maker (11).gif](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e900c1ba-0d4e-4416-b598-8017004f6188/ezgif.com-gif-maker_(11).gif)
+
+직접 만든 PIN 인증 레이아웃
+
+- 키패드를 누르는데 심심하다는 느낌을 많이 받았다
+- 인증에 성공했는지, 실패했는지 잘 모르겠다
+
+→ 애니메이션을 넣어 보완해보았다!
+
+### 하지만… PIN Fragment의 코드가…
+
+```kotlin
+viewModel.pinMode.collect { mode ->
+  when (mode) {
+      PinSettingType.CONFIRM -> ...
+      PinSettingType.WRONG -> {
+         ...
+          playWrongPinAnimation()
+      }
+      PinSettingType.COMPLETE -> {
+          binding.ivCheck.apply {
+              visibility = View.VISIBLE
+              startAnimation(fadeUpAnimation)
+          }
+          ...
+          ...
+```
+
+- PinSettingType.WRONG일 때 흔들리는 애니메이션 재생
+- PinSettingType.COMPLETE일 때 체크 등장시키며 애니메이션 재생
+
+```kotlin
+private fun playWrongPinAnimation() {
+        binding.ivPin0.startAnimation(shakeAnimation)
+        binding.ivPin1.startAnimation(shakeAnimation)
+        binding.ivPin2.startAnimation(shakeAnimation)
+        binding.ivPin3.startAnimation(shakeAnimation)
+        binding.ivPin4.startAnimation(shakeAnimation)
+        binding.ivPin5.startAnimation(shakeAnimation)
+    }
+```
+
+- view animation을 적용하려면.. view를 알아야겠지? 받아라 6개 view 동시 animation!!
+
+### View의 코드를 예쁘게 줄여볼 수 없을까
+
+- 똑같은 애니메이션을 적용해야 하는 뷰가 여러개면 코드가 반복된다
+- 프로젝트 전체적으로 dataBinding을 사용하지만 view animation을 적용하기 위해 View에서 viewBinding 으로 쓰는 코드가 늘어났다.
+- dataBinding으로 애니메이션을 컨트롤하면 참 예쁠텐데
+    
+    → 💡 BindingAdapter로 빼보자! 
+    
+
+### 애니메이션 코드를 BindAdapter로 눈에서 치워버리자
+
+```kotlin
+@BindingAdapter(value = ["animation", "animationCondition"], requireAll = false)
+fun View.playAnimation(animation: Animation, condition: Boolean? = null) {
+    if (condition != false) {
+        startAnimation(animation)
+    } else {
+        clearAnimation()
+    }
+}
+
+@BindingAdapter(value = ["animationId", "animationIdCondition"], requireAll = false)
+fun View.playAnimationById(resId: Int?, condition: Boolean? = null) {
+    resId ?: return
+
+    if (condition != false) {
+        startAnimation(AnimationUtils.loadAnimation(context, resId))
+    } else {
+        clearAnimation()
+    }
+}
+
+@BindingAdapter(value = ["isAnimatedVisible", "visibleAnimation", "goneAnimation"], requireAll = false)
+fun View.playVisibilityAnimation(visible: Boolean, visibleAnimation: Animation?, goneAnimation: Animation?) {
+    if (visible) {
+        visibility = View.VISIBLE
+        visibleAnimation?.let { startAnimation(it) }
+    } else {
+        goneAnimation?.let { startAnimation(it) }
+        visibility = View.GONE
+    }
+}
+```
+
+- 공통: condition에는 `condition="@{stateFlow == 상태.어떤상태}"` 으로 상태 변화에 따라 애니메이션을 재생
+- playAnimation: condition이 true가 될 때마다 애니메이션 재생
+- playAnimationById: `R.anim.애니메이션` 형식으로 애니메이션 재생
+- playVisibilityAnimation: 애니메이션 재생과 함께 `visiblity` 변경
+
+### 어떻게 써야할까
+
+- 애니메이션이 생기는 족족 전부 바인딩 어댑터로 만들면.. 끝도 없을 것
+- 이렇게 쓴다면 공통적으로 쓰일만한 애니메이션을 만들어 쓰면 참 좋겠다
+    - ex) visibility 변경 시 애니메이션과 함께 변하는 경우
+
+## 더 개선할 수는 없을까
+
+---
+
+- 애니메이션이 매~우 다양하다면 일일히 바인딩 어댑터로 만들수는 없고..
+- 애니메이션과 조건을 따로따로 속성으로 달아줘야하고.. (`playVisibilityAnimation` 의 경우에는 3개까지 달아야할 수도 있다)
+    - 사실상 만든 사람의 설명이 없으면 다른 팀원들이 사용하기 어렵다.
+
+```xml
+app:animation="@{@anim/anim_fadein_up}"
+app:animationCondition="@{vm.pinMode == PinSettingType.COMPLETE}"
+```
+
+- 상태에 따라 수십개의 애니메이션을 바꾸어 출력해야 한다면?
+- 조건이 여러개의 Flow와 연관되어 매우 복잡하다면?
+    - xml에 `app:animationCondition="@{vm.pinMode == PinSettingType.COMPLETE && vm.pinMode2 == PinSettingType.COMPLETE && vm.pinMode3 == PinSettingType.COMPLETE}"` 이렇게 적을 수 밖에 없는 노릇이다.
+
+![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/32409de7-b302-403a-85c1-b373c29dc5eb/Untitled.png)
+
+*음….* 
+
+*분산된 애니메이션 정보를 한데 모으면서*
+
+*상태에 따라 휙휙 바뀌게 할 수는 없을까?*
+
+![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f3936949-bad0-4246-be5d-70ec238075ba/Untitled.png)
+
+💡 *애니메이션 정보 자체를 StateFlow로 가지고 있으면 되는거 아냐??*
+
+🔽기존에 프로젝트에 적용되어 있던 UiText를 애니메이션 버전으로 만들어보자!!
+
+```kotlin
+sealed class UIText {
+
+    object Empty : UIText()
+
+    data class DynamicString(val string: String) : UIText()
+
+    class StringResource(
+        @StringRes val resId: Int,
+        vararg val args: Any
+    ) : UIText()
+
+    fun asString(context: Context): String {
+        return when (this) {
+            is DynamicString -> string
+            is StringResource -> context.getString(resId, *args)
+            is Empty -> ""
+        }
+    }
+}
+```
+
+## StateFlow로 애니메이션 정보 관리하기
+
+```kotlin
+sealed class AnimInfo {
+
+    object Empty : AnimInfo()
+
+    data class DynamicAnim(val animation: Animation, val condition: Boolean) : AnimInfo()
+
+    data class AnimResource(
+        @AnimRes val resId: Int,
+        val condition: Boolean
+    ) : AnimInfo()
+}
+```
+
+- Empty
+    - StateFlow의 초기값으로 활용
+    - 애니메이션을 재생하지 않는 상태
+- DyanmicAnim
+    - `Animation` 으로 애니메이션 재생
+    - 코드 상에서도 `Animation` 객체를 만들어 사용할 수 있다.
+- AnimResource
+    - `R.anim.id` 와 같은 애니메이션 리소스 id로 애니메이션 재생
+
+### 하나의 BindingAdapter로 대통합!
+
+```kotlin
+@BindingAdapter("animInfo")
+fun View.playAnimationByAnimInfo(animInfo: AnimInfo?) {
+    animInfo ?: return
+
+    when (animInfo) {
+        is AnimInfo.Empty -> return
+        is AnimInfo.AnimResource -> {
+            if (animInfo.condition) {
+                startAnimation(AnimationUtils.loadAnimation(context, animInfo.resId))
+            } else {
+                clearAnimation()
+            }
+        }
+        is AnimInfo.DynamicAnim -> {
+            if (animInfo.condition) {
+                startAnimation(animInfo.animation)
+            } else {
+                clearAnimation()
+            }
+        }
+    }
+}
+```
+
+- `AnimInfo` 에 따라 애니메이션을 재생하는 BindingAdapter
+- xml에 애니메이션 정보를 분산시켜 적을 필요 없이 `app:animInfo="@{vm.animationStateFlow}"` 이런 식으로 `StateFlow<AnimInfo>` 를 달아주면 `AnimInfo` 내용에 따라 동작
+
+ 
+
+```kotlin
+val animationStateFlow = stateFlow.combine(visibleFlow) { condition, isVisible ->
+        if (condition) {
+            AnimInfo.AnimResource(R.anim.anim_fadein_up, isVisible)
+        } else {
+            AnimInfo.AnimResource(R.anim.anim_jump, isVisible)
+        }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, AnimInfo.Empty)
+```
+
+- 이런식으로 애니메이션의 조건과 관련된 flow들을 combine해서 조건에 따른 `AnimInfo` 를 가지도록 한다면…
+
+→ 복잡한 조건을 XML에서 처리할 필요 없이 상태에 따라 애니메이션을 재생할 수 있다!
+
+---
+
+## 더 개선한다면?
+
+지금은 xml 을 이용한 view animation만 대응하게 했지만, 다른 animation도 AnimInfo를 확장시키면 지원할 수 있을 것 같다. 차차 다양한 애니메이션을 적용하면서 확장시켜보자!
 </div>
 </details>
 
