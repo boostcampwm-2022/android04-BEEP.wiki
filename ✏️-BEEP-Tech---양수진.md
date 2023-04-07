@@ -1364,9 +1364,9 @@ class BeepApplication : Application(), Configuration.Provider {
 ## PIN 인증 애니메이션
 
 ---
-![ezgif com-gif-maker (11)](https://user-images.githubusercontent.com/69582122/230571071-90743b83-ccf6-43a0-8693-d18106ff784f.gif)
+![ezgif com-gif-maker (11)](https://user-images.githubusercontent.com/69582122/230571071-90743b83-ccf6-43a0-8693-d18106ff784f.gif){: width="40%" height="40%"}
 
-![ezgif com-gif-maker (12)](https://user-images.githubusercontent.com/69582122/230571112-458e4e7b-cbcc-47fc-a740-1da09fc15340.gif)
+![ezgif com-gif-maker (12)](https://user-images.githubusercontent.com/69582122/230571112-458e4e7b-cbcc-47fc-a740-1da09fc15340.gif){: width="40%" height="40%"}
 
 
 직접 만든 PIN 인증 레이아웃
