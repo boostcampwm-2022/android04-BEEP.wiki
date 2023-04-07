@@ -510,6 +510,7 @@ internal class CloseableCoroutineScope(context: CoroutineContext) : Closeable, C
 ```
 
 🕵️‍♀️ **양탐정의 코멘트**
+
 - JOB_KEY 로 CoroutineScope 을 찾아온다. 아마 getTag 안에는 JOB_KEY로 CoroutineScope를 찾아오는 코드가 있겠지.
 - CoroutineScope가 존재하지 않으면 setTagIfAbsent가 실행되는군. 없으니까 CoroutineScope를 만들고, JOB_KEY로 저장하는 코드가 있겠지
 
@@ -556,7 +557,8 @@ internal class CloseableCoroutineScope(context: CoroutineContext) : Closeable, C
 🕵️‍♀️ **양탐정의 물음표**
 
 mBagOfTags 말이야.. 일단 CloseableCoroutineScope 은 저장되고 있는 것은 확인했어.
-CloseableCoroutineScope 저장하는 건 아니니까 Object 형 인거겠지? 다른 값으로 뭐가 또 들어갈까?
+
+CloseableCoroutineScope만 저장하는 건 아니니까 Object 형 인거겠지? 다른 값으로 뭐가 또 들어갈까?
 
 
 
