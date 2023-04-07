@@ -1182,9 +1182,13 @@ println(decrypted)
 <summary> 👷🏻 WorkManager 알림과 위젯을 사용해보자! </summary>
 <div markdown="1">
 
+
 [이지훈](https://github.com/lee-ji-hoon)과 공동으로 작성한 내용입니다.
+
 ### 역할 분담
+
 양수진: 알림
+
 이지훈: 위젯
 
 ## **WorkerManager가 필요했던 이유**
