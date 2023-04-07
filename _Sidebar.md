@@ -14,7 +14,9 @@
 - [안드로이드에서 지문 인증 하기!](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%96%91%EC%88%98%EC%A7%84#%EC%95%88%EB%93%9C%EB%A1%9C%EC%9D%B4%EB%93%9C%EC%97%90%EC%84%9C-%EC%A7%80%EB%AC%B8-%EC%9D%B8%EC%A6%9D-%ED%95%98%EA%B8%B0)
 - [Firebase Google 로그인 세팅 중 겪은 오류](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%96%91%EC%88%98%EC%A7%84#-firebase-google-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EC%84%B8%ED%8C%85-%EC%A4%91-%EA%B2%AA%EC%9D%80-%EC%98%A4%EB%A5%98)
 - [양탐정의 viewModelScope.launch 살인사건 수사일지](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%96%91%EC%88%98%EC%A7%84#-firebase-google-%EB%A1%9C%EA%B7%B8%EC%9D%B8-%EC%84%B8%ED%8C%85-%EC%A4%91-%EA%B2%AA%EC%9D%80-%EC%98%A4%EB%A5%98)
-- [쉿! KeyStore과 Cipher](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%EC%89%BF!-KeyStore%EA%B3%BC-Cipher)
+- [쉿! KeyStore과 Cipher](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%96%91%EC%88%98%EC%A7%84#keystore)
+- [WorkManager 알림과 위젯을 사용해보자!](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%96%91%EC%88%98%EC%A7%84#workermanager%EA%B0%80-%ED%95%84%EC%9A%94%ED%96%88%EB%8D%98-%EC%9D%B4%EC%9C%A0)
+- [애니메이션으로 삡에 숨결 불어넣기](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%96%91%EC%88%98%EC%A7%84#pin-%EC%9D%B8%EC%A6%9D-%EC%95%A0%EB%8B%88%EB%A9%94%EC%9D%B4%EC%85%98)
 
 ### 김명석
 
@@ -30,6 +32,7 @@
 - [Room One to Many](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%9D%B4%EC%A7%80%ED%9B%88#room-one-to-many)
 - [CustomException 과 Result를 적극 활용해보자!](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%9D%B4%EC%A7%80%ED%9B%88#custom-exception%EC%99%80-result%EB%A5%BC-%EC%A0%81%EA%B7%B9-%ED%99%9C%EC%9A%A9%ED%95%B4%EB%B3%B4%EC%9E%90)
 - [View의 Event를 처리하기 위한 상태 클래스를 만들어보자!](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%9D%B4%EC%A7%80%ED%9B%88#view%EC%9D%98-event%EB%A5%BC-%EC%B2%98%EB%A6%AC%ED%95%98%EA%B8%B0-%EC%9C%84%ED%95%9C-%EC%83%81%ED%83%9C-%ED%81%B4%EB%9E%98%EC%8A%A4%EB%A5%BC-%EB%A7%8C%EB%93%A4%EC%96%B4%EB%B3%B4%EC%9E%90)
+- [WorkManager 알림과 위젯을 사용해보자!](https://github.com/boostcampwm-2022/android04-BEEP/wiki/%E2%9C%8F%EF%B8%8F-BEEP-Tech---%EC%96%91%EC%88%98%EC%A7%84#workermanager%EA%B0%80-%ED%95%84%EC%9A%94%ED%96%88%EB%8D%98-%EC%9D%B4%EC%9C%A0)
 
 ## 👾 BEEP
 
