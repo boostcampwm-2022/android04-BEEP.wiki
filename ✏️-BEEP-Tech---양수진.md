@@ -1482,7 +1482,7 @@ app:animationCondition="@{vm.pinMode == PinSettingType.COMPLETE}"
 - 조건이 여러개의 Flow와 연관되어 매우 복잡하다면?
     - xml에 `app:animationCondition="@{vm.pinMode == PinSettingType.COMPLETE && vm.pinMode2 == PinSettingType.COMPLETE && vm.pinMode3 == PinSettingType.COMPLETE}"` 이렇게 적을 수 밖에 없는 노릇이다.
 
-<img src="https://user-images.githubusercontent.com/69582122/230571180-6f3c69d9-2fdb-41f6-b4a2-fb60bb12e616.png" width="100" height="100"/>
+<img src="https://user-images.githubusercontent.com/69582122/230571180-6f3c69d9-2fdb-41f6-b4a2-fb60bb12e616.png" width="100" height="150"/>
 
 *음….* 
 
@@ -1491,7 +1491,7 @@ app:animationCondition="@{vm.pinMode == PinSettingType.COMPLETE}"
 *상태에 따라 휙휙 바뀌게 할 수는 없을까?*
 
 
-<img src="https://user-images.githubusercontent.com/69582122/230571326-421d3ec8-0a54-4b4b-b473-a24d9ae6b6c0.png" width="100" height="100"/>
+<img src="https://user-images.githubusercontent.com/69582122/230571326-421d3ec8-0a54-4b4b-b473-a24d9ae6b6c0.png" width="100" height="120"/>
 
 💡 *애니메이션 정보 자체를 StateFlow로 가지고 있으면 되는거 아냐??*
 
