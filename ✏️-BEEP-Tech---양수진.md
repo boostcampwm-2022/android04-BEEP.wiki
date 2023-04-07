@@ -1364,10 +1364,10 @@ class BeepApplication : Application(), Configuration.Provider {
 ## PIN 인증 애니메이션
 
 ---
+![ezgif com-gif-maker (11)](https://user-images.githubusercontent.com/69582122/230571071-90743b83-ccf6-43a0-8693-d18106ff784f.gif)
 
-![ezgif.com-gif-maker (12).gif](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/c9bac139-7a05-4199-a2a1-0dbe5828e972/ezgif.com-gif-maker_(12).gif)
+![ezgif com-gif-maker (12)](https://user-images.githubusercontent.com/69582122/230571112-458e4e7b-cbcc-47fc-a740-1da09fc15340.gif)
 
-![ezgif.com-gif-maker (11).gif](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/e900c1ba-0d4e-4416-b598-8017004f6188/ezgif.com-gif-maker_(11).gif)
 
 직접 만든 PIN 인증 레이아웃
 
@@ -1483,7 +1483,8 @@ app:animationCondition="@{vm.pinMode == PinSettingType.COMPLETE}"
 - 조건이 여러개의 Flow와 연관되어 매우 복잡하다면?
     - xml에 `app:animationCondition="@{vm.pinMode == PinSettingType.COMPLETE && vm.pinMode2 == PinSettingType.COMPLETE && vm.pinMode3 == PinSettingType.COMPLETE}"` 이렇게 적을 수 밖에 없는 노릇이다.
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/32409de7-b302-403a-85c1-b373c29dc5eb/Untitled.png)
+![hmm](https://user-images.githubusercontent.com/69582122/230571180-6f3c69d9-2fdb-41f6-b4a2-fb60bb12e616.png){: width="100" height="100"}
+
 
 *음….* 
 
@@ -1491,7 +1492,7 @@ app:animationCondition="@{vm.pinMode == PinSettingType.COMPLETE}"
 
 *상태에 따라 휙휙 바뀌게 할 수는 없을까?*
 
-![Untitled](https://s3-us-west-2.amazonaws.com/secure.notion-static.com/f3936949-bad0-4246-be5d-70ec238075ba/Untitled.png)
+![aha](https://user-images.githubusercontent.com/69582122/230571326-421d3ec8-0a54-4b4b-b473-a24d9ae6b6c0.png){: width="100" height="100"}
 
 💡 *애니메이션 정보 자체를 StateFlow로 가지고 있으면 되는거 아냐??*
 
