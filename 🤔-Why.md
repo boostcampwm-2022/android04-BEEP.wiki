@@ -290,3 +290,26 @@ Data 레이어에서 가져와야 하는데 파일의 유무를 확인하기 위
 
 ![image](https://user-images.githubusercontent.com/44221447/204743238-592491da-beb2-405e-8c03-305c195ef2fd.png)
 
+## Etc
+
+### ❓ SharedPreferences? DataStore?
+
+#### SharedPreferences가 가졌던 문제
+
+- **UI Thread에 안전하지 않음**
+    - `commit()` 동작에서 별도의 스레드를 사용하지 않고 호출된 Thread에서 파일을 쓴다.
+    - 그와 동시 UI Thread에서 호출할 수 있다 😨 권장되지는 않지만 대용량의 데이터를 다룬다면 UI Thread가 Block하면서 버벅이거나 ANR 발생의 위험성이 존재한다.
+- **Runtime Exception 에 취약**
+    - Exception에 대한 에러 핸들링을 제공하고 있지 않음.
+    - 런타임에 에러가 발생하면.. 앱이 강제 종료된다.
+
+#### DataStore가 가진 이점
+
+- **비동기 API 지원**
+    - Kotlin Coroutine, Flow를 지원하여 비동기적이고 일관된 트랜잭션 방식으로 데이터 저장
+    - IO Dispatcher를 사용해 데이터를 조작한다.
+- **Strong Consistency 보장**
+    - 다중 스레드 환경에서 동일한 데이터가 추출될 수 있도록 하는 Transaction API 제공
+- Proto DataStore을 사용한다면 **type safey** 지원
+
+💡 SharedPreferences의 문제점 보완되었고 Flow를 지원한다는 점에서 Flow를 적극 사용하는 삡에게 DataStore을 사용하지 않을 이유가 없다!
